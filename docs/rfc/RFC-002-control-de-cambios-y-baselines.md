@@ -9,9 +9,9 @@
 | Fecha | 2026-12-01 |
 | Tipo | Normal |
 | Prioridad | Alta |
-| Estado | Borrador |
+| Estado | Implementado |
 | Fase | 1 |
-| Rama y pull request | feature/infraestructura hacia develop |
+| Rama y pull request | feature/infraestructura hacia develop (pull request #4) |
 
 ## 2. Descripción del cambio
 
@@ -72,14 +72,14 @@ Revertir el pull request con un nuevo pull request (git revert). Los documentos 
 
 | Integrante | Rol | Decisión | Fecha | Comentarios |
 |---|---|---|---|---|
-| | A | Solicitante | 2026-12-01 | |
-| | B | | | |
-| | C | | | |
+| NEW-Jeiferson | A | Solicitante | 2026-12-01 | |
+| Luis Alejandro | B | Aprobado | 2026-12-01 | Ve los cambios correctos |
+| Ronald | C | Aprobado | 2026-12-01 | Aprobó todo |
 
 ## 11. Cierre
 
 | Campo | Valor |
 |---|---|
-| Fecha de implementación | |
-| Resultado | |
+| Fecha de implementación | 2026-12-01 |
+| Resultado | Unido a develop con el pull request #4. El primer intento del check validar-rfc falló porque el título empezaba con "docs:"; al corregirlo a "RFC-002 ..." pasó |
 | Versión o etiqueta | Incluido en BL-1 (v0.1.0) |
