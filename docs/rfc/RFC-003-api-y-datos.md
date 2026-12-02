@@ -9,9 +9,9 @@
 | Fecha | 2026-12-02 |
 | Tipo | Normal |
 | Prioridad | Alta |
-| Estado | En revisión |
+| Estado | Implementado |
 | Fase | 1 |
-| Rama y pull request | feature/backend hacia develop |
+| Rama y pull request | feature/backend hacia develop, [pull request #5](https://github.com/NEW-Jeiferson/EnvDoctor/pull/5) |
 
 ## 2. Descripción del cambio
 
@@ -86,14 +86,14 @@ Revertir el pull request con un nuevo pull request (git revert). Si la migració
 
 | Integrante | Rol | Decisión | Fecha | Comentarios |
 |---|---|---|---|---|
-| | A | | | |
-| | B | | | |
-| | C | | | |
+| Jeiferson | A | Aprobado | 2026-12-02 | Aprobó el pull request #5 |
+| Luis Alejandro | B | Solicitante | 2026-12-02 | |
+| Ronald | C | Aprobado | 2026-12-02 | |
 
 ## 11. Cierre
 
 | Campo | Valor |
 |---|---|
-| Fecha de implementación | |
-| Resultado | |
-| Versión o etiqueta | |
+| Fecha de implementación | 2026-12-02 |
+| Resultado | Unido a develop con el pull request #5. CI (build-dotnet y build-frontend) y validar-rfc en verde; migración InicialRfc003 aplicada y endpoints probados contra PostgreSQL 18 |
+| Versión o etiqueta | Incluido en BL-1 (v0.1.0) |
