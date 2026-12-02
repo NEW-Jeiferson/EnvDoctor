@@ -88,7 +88,7 @@ Revertir el pull request con un nuevo pull request (git revert). Si la migració
 |---|---|---|---|---|
 | Jeiferson | A | Aprobado | 2026-12-02 | Aprobó el pull request #5 |
 | Luis Alejandro | B | Solicitante | 2026-12-02 | |
-| Ronald | C | Aprobado | 2026-12-02 | |
+| | C | | | |
 
 ## 11. Cierre
 
