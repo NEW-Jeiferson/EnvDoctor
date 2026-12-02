@@ -1,0 +1,35 @@
+@api = http://localhost:5080
+
+GET {{api}}/health
+
+###
+
+POST {{api}}/api/scans
+Content-Type: application/json
+
+{
+  "schemaVersion": "0.1",
+  "projectName": "mi-proyecto",
+  "generatedAt": "2026-11-27T22:00:00+00:00",
+  "files": [{ "path": "src/App.csproj", "type": "dotnet-project" }],
+  "findings": [
+    {
+      "id": "SCAN001",
+      "severity": "warning",
+      "category": "escaneo",
+      "message": "No se encontraron archivos de configuración compatibles.",
+      "file": null,
+      "recommendation": "Verifica que elegiste la carpeta raíz del proyecto."
+    }
+  ]
+}
+
+###
+
+GET {{api}}/api/scans?project=mi-proyecto&page=1&pageSize=20
+
+###
+
+GET {{api}}/api/projects
+
+###
