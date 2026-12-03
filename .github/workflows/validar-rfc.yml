@@ -1,0 +1,67 @@
+name: Validar RFC
+
+on:
+  pull_request:
+    branches: [main, develop]
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  validar-rfc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Comprobar que el PR tiene su RFC
+        shell: bash
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+
+          # Cierre de fase: develop hacia main, con título BL-n
+          if [ "$BASE_REF" = "main" ] && [ "$HEAD_REF" = "develop" ]; then
+            if [[ "$TITLE" =~ ^BL-[0-9]+:\  ]]; then
+              echo "Cierre de fase: título válido ($TITLE)"
+              exit 0
+            fi
+            echo "::error::El PR de develop a main debe titularse 'BL-n: cierre de la Fase n'. Título actual: $TITLE"
+            exit 1
+          fi
+
+          # Resto de PR: título RFC-NNN: ...
+          if [[ ! "$TITLE" =~ ^(RFC-[0-9]{3}):\  ]]; then
+            echo "::error::El título debe empezar con 'RFC-NNN: ' (por ejemplo 'RFC-002: control de cambios'). Título actual: $TITLE"
+            exit 1
+          fi
+          rfc="${BASH_REMATCH[1]}"
+
+          # El archivo del RFC debe existir en la rama
+          shopt -s nullglob
+          files=(docs/rfc/"$rfc"-*.md)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "::error::No existe docs/rfc/$rfc-*.md. Cada PR debe incluir su RFC."
+            exit 1
+          fi
+
+          # El PR debe incluir el RFC (o ya estar en la base si es una corrección)
+          changed=$(git diff --name-only "$BASE_SHA" "$HEAD_SHA")
+          if ! grep -q "^docs/rfc/$rfc-.*\.md$" <<< "$changed"; then
+            echo "::warning::El PR no modifica docs/rfc/$rfc-*.md. Verifique que el RFC esté al día."
+          fi
+
+          # Un solo RFC por PR
+          others=$(grep -oE '^docs/rfc/RFC-[0-9]{3}' <<< "$changed" | sort -u | grep -v "docs/rfc/$rfc" | grep -v 'docs/rfc/RFC-000' || true)
+          if [ -n "$others" ]; then
+            echo "::error::Este PR modifica otros RFC además de $rfc: $others. Un PR corresponde a un solo RFC."
+            exit 1
+          fi
+
+          echo "OK: $rfc con archivo ${files[0]}"

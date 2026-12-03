@@ -1,0 +1,46 @@
+# Líneas base (baselines)
+
+**Responsable:** A (con todos)
+**Versión:** 0.1
+**Fecha:** 2026-12-01
+
+Una línea base es una versión del proyecto revisada, aprobada y congelada. Después de ella, cualquier cambio entra solo mediante un RFC y su pull request.
+
+## Cómo se identifica
+
+Cada línea base es un tag anotado en `main` con formato `vX.Y.Z`. Ese tag también dispara `release.yml`, que publica las imágenes Docker. En este documento cada tag recibe además un código BL-n.
+
+| Código | Tag | Fase | Contenido | Estado |
+|---|---|---|---|---|
+| BL-1 | v0.1.0 | 1 | A: detección de archivos de configuración con lectura limitada a la carpeta elegida, repositorio y ramas, Docker y Compose iniciales, CI básico. B: API, datos y endpoints. C: maqueta y TypeScript. Documentación de gestión de la configuración, modelo de RFC y contrato del informe. | Pendiente |
+| BL-2 | v0.2.0 | 2 | A: revisión de versiones, dependencias, Docker y puertos. B: IA, ocultar secretos y consentimiento. C: informe, chat e historial. | Pendiente |
+| BL-3 | v1.0.0 | 3 | A: pruebas, seguridad y despliegue. B: integración y correcciones. C: interfaz pulida y guion de la demostración. Documentación final. | Pendiente |
+
+## RFC incluidos en cada línea base
+
+Se completa al cerrar cada fase. Solo entran RFC en estado Implementado o Cerrado.
+
+| Línea base | RFC incluidos |
+|---|---|
+| BL-1 | RFC-001, RFC-002 (y los de B y C que estén aprobados) |
+| BL-2 | |
+| BL-3 | |
+
+## Condiciones para crear una línea base
+
+1. Todos los pull requests de la fase están unidos a `develop`, cada uno con su RFC en estado Implementado.
+2. El CI está en verde en `develop`.
+3. Se abre un pull request de `develop` a `main` con título `BL-n: cierre de la Fase n` (usar merge commit) y se aprueba con 2 revisiones.
+4. Se actualiza la tabla de arriba (estado y RFC incluidos) y la bitácora de cambios.
+5. Se crea el tag desde `main`:
+
+        git switch main
+        git pull
+        git tag -a v0.1.0 -m "BL-1: cierre de la Fase 1"
+        git push origin v0.1.0
+
+6. Se crea el Release en GitHub con el mismo tag y se adjunta la lista de RFC.
+
+## Cambios después de una línea base
+
+Todo cambio posterior necesita un RFC nuevo, un pull request con el nombre de ese RFC y la aprobación de un compañero. Un RFC no se abre hasta que el anterior de la misma persona haya sido aceptado.
