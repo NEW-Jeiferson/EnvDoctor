@@ -12,7 +12,7 @@ flowchart LR
     WEB["Web<br/>(C, 127.0.0.1:8080)"]
     API["API EnvDoctor.Api<br/>(B, ASP.NET Core .NET 10)"]
     DB[("PostgreSQL 18")]
-    IA["Proveedor de IA<br/>(Anthropic, Fase 2)"]
+    IA["Proveedor de IA<br/>(Gemini, nivel gratuito, Fase 2)"]
 
     CLI -- "POST /api/scans<br/>informe JSON 0.1" --> API
     WEB -- "historial, informe,<br/>consentimiento y chat (CORS)" --> API
@@ -40,7 +40,7 @@ Capas de la API:
 | `Services` | `ScanService`, `ProjectService`, `ConsentService` y `AssistantService` |
 | `Data` | `AppDbContext`, entidades, cadena de conexión y migraciones |
 | `Security` | `SecretMasker` (enmascarado) y `SensitiveFiles` (exclusiones), RFC-006 |
-| `Ai` | `IAiClient`, `AiClient` (SDK oficial de Anthropic) y `AiOptions`, RFC-006 |
+| `Ai` | `IAiClient`, `AiClient` (SDK oficial de Google, `Google.GenAI`, para Gemini) y `AiOptions`, RFC-006 |
 | `Health` | Comprobación de la base de datos para `/health` |
 
 ## Flujo de datos
@@ -117,7 +117,7 @@ erDiagram
 | GET | `/api/scans/{id}` | 200 informe del contrato 0.1 con `id` y `receivedAt` | 404 |
 | GET | `/api/projects` | 200 `[{ id, name, createdAt, lastScanAt, scanCount }]` | — |
 | GET, PUT, DELETE | `/api/projects/{id}/consent` | 200 `{ projectId, granted, provider, currentProvider, grantedAt, revokedAt }` | 404 |
-| POST | `/api/scans/{id}/assistant` | 200 `{ answer, citations, discardedCitations }` | 400, 403, 404, 502, 503 |
+| POST | `/api/scans/{id}/assistant` | 200 `{ answer, citations, discardedCitations }` | 400, 403, 404, 429, 502, 503 |
 | GET | `/health` | 200 `Healthy` / 503 `Unhealthy` | — |
 
 Configuración:
@@ -128,7 +128,7 @@ Configuración:
 | Variable `POSTGRES_PASSWORD` | — | Contraseña de la base de datos (solo por entorno) |
 | `Cors:AllowedOrigins` | `http://127.0.0.1:8080`, `http://localhost:8080` | Orígenes de la web |
 | `Database:MigrateOnStartup` | `false` (`true` en Development) | Aplicar migraciones al iniciar |
-| `Ai:Provider`, `Ai:Model`, `Ai:BaseUrl`, `Ai:Effort`, `Ai:MaxTokens`, `Ai:TimeoutSeconds` | `anthropic`, `claude-opus-5-5`, vacía, `medium`, 4000, 120 | Proveedor y modelo del asistente |
+| `Ai:Provider`, `Ai:Model`, `Ai:BaseUrl`, `Ai:MaxTokens`, `Ai:TimeoutSeconds` | `gemini`, `gemini-3.5-flash-lite`, vacía, 4000, 120 | Proveedor y modelo del asistente (nivel gratuito de Gemini) |
 | Variable `AI_API_KEY` | — | Clave del proveedor (solo por entorno o user-secrets); sin ella el asistente responde 503 |
 
 URL de desarrollo: `http://localhost:5080` (`dotnet run --project feature-backend/src`).

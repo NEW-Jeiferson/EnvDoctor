@@ -14,6 +14,7 @@ public enum AssistantStatus
     ScanNotFound,
     NoConsent,
     AiNotConfigured,
+    AiRateLimited,
     AiFailed
 }
 
@@ -78,6 +79,10 @@ public class AssistantService(AppDbContext db, ConsentService consent, IAiClient
         try
         {
             completion = await ai.CompleteAsync(request, ct);
+        }
+        catch (AiRateLimitedException)
+        {
+            return new AssistantResult(AssistantStatus.AiRateLimited);
         }
         catch (AiUnavailableException)
         {

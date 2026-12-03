@@ -60,12 +60,21 @@ Criterios:
 - Se guarda en la tabla `consents`: otorgado o revocado, proveedor, fecha de otorgamiento y fecha de revocación. Revocar no borra el registro.
 - Sin consentimiento vigente para el proveedor configurado (`Ai:Provider`), `POST /api/scans/{id}/assistant` responde **403** y no se hace ninguna llamada a la IA. Si cambia el proveedor, el consentimiento anterior deja de valer.
 - La web debe explicar, antes de pedirlo, qué se envía (hallazgos enmascarados y lista de archivos) y qué no (contenido de archivos y detalle de los sensibles).
+- También debe avisar de las condiciones del proveedor (ver abajo) antes de que el usuario acepte.
+
+### Proveedor: Gemini en su nivel gratuito
+
+- El asistente usa la API de Gemini con el SDK oficial `Google.GenAI`, sin facturación activada (nivel gratuito).
+- **Privacidad:** según los términos de la API de Gemini (https://ai.google.dev/gemini-api/terms), en el servicio sin pago **revisores humanos pueden leer lo que se envía y lo que se responde**, Google usa ese contenido para mejorar sus productos, y pide no enviar datos sensibles, confidenciales ni personales.
+- Por eso: solo se envían hallazgos enmascarados, nunca el contenido de los archivos ni el detalle de los sensibles; el consentimiento lo advierte; y las pruebas se hacen solo con proyectos de ejemplo o con el propio EnvDoctor, sin datos privados.
+- **El enmascarado no garantiza detectar todos los secretos.** Un formato que no reconozca llegaría al proveedor.
+- **Límites de uso:** al superarlos, el proveedor responde 429 y la API devuelve 429 sin reintentar.
 
 ### Clave del proveedor
 
 - Solo por la variable de entorno `AI_API_KEY`, o con user-secrets (`dotnet user-secrets set Ai:ApiKey …` en `feature-backend/src`) en desarrollo. Nunca en appsettings, en el Compose ni en el repositorio.
 - Sin clave, el asistente responde **503** y el resto de la API funciona igual.
-- En Docker, A debe pasar `AI_API_KEY` desde el entorno del equipo (por ejemplo `AI_API_KEY: ${AI_API_KEY:-}`), igual que `POSTGRES_PASSWORD`.
+- En Docker, el servicio `api` del Compose (RFC-005) recibe `AI_API_KEY` desde el entorno del equipo (`AI_API_KEY: ${AI_API_KEY:-}`), igual que `POSTGRES_PASSWORD`; la clave no se escribe en el archivo.
 
 ### Respuestas de la IA
 
@@ -81,5 +90,6 @@ Criterios:
 | Inyección de instrucciones en el texto de un hallazgo | Medio | Separación entre datos e instrucciones en el prompt, salida estructurada y validación de citas |
 | La API queda expuesta en la red sin autenticación | Medio | Publicarla solo en 127.0.0.1; la autenticación queda fuera del alcance del curso |
 | Filtración de la clave de IA o de la contraseña de PostgreSQL | Alto | Solo por variables de entorno o user-secrets; no se registran; GitGuardian en los pull requests |
-| El proveedor guarda los datos enviados | Medio | Solo se envían datos enmascarados, con consentimiento explícito y por proyecto |
+| El proveedor guarda los datos enviados y, en el nivel gratuito de Gemini, revisores humanos pueden leerlos | Medio | Solo se envían datos enmascarados, con consentimiento explícito (que lo advierte) y por proyecto; pruebas solo con proyectos sin datos privados |
+| Se superan los límites del nivel gratuito | Bajo | 429 con mensaje claro; sin reintentos automáticos |
 | Falsos positivos del enmascarado | Bajo | Se acepta: el hallazgo sigue siendo comprensible |

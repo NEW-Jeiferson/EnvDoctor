@@ -17,6 +17,7 @@ public class AssistantController(AssistantService assistant) : ControllerBase
     [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status403Forbidden)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status429TooManyRequests)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status502BadGateway)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status503ServiceUnavailable)]
     public async Task<ActionResult<AssistantAnswerDto>> Ask(Guid id, [FromBody] AssistantQuestionDto body, CancellationToken ct)
@@ -34,6 +35,10 @@ public class AssistantController(AssistantService assistant) : ControllerBase
                 statusCode: StatusCodes.Status503ServiceUnavailable,
                 title: "Asistente no disponible",
                 detail: "El proveedor de IA no está configurado (falta la variable de entorno AI_API_KEY)."),
+            AssistantStatus.AiRateLimited => Problem(
+                statusCode: StatusCodes.Status429TooManyRequests,
+                title: "Límite de uso de la IA alcanzado",
+                detail: "El proveedor de IA rechazó la consulta porque se alcanzó el límite de uso del nivel gratuito. Espera un momento e inténtalo de nuevo."),
             _ => Problem(
                 statusCode: StatusCodes.Status502BadGateway,
                 title: "Error del proveedor de IA",

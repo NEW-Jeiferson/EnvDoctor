@@ -9,17 +9,16 @@ public sealed class AiOptions
     public const string SectionName = "Ai";
     public const string ApiKeyVariable = "AI_API_KEY";
 
-    /// <summary>Proveedor. Por ahora solo "anthropic".</summary>
-    public string Provider { get; set; } = "anthropic";
+    /// <summary>Proveedor. Por ahora solo "gemini" (API de Gemini, nivel gratuito).</summary>
+    public string Provider { get; set; } = "gemini";
 
-    public string Model { get; set; } = "claude-opus-5-5";
+    /// <summary>Modelo de Gemini. Debe estar disponible en el nivel gratuito de la cuenta.</summary>
+    public string Model { get; set; } = "gemini-3.5-flash-lite";
 
     /// <summary>URL base opcional del proveedor (proxy o entorno de pruebas). Vacía = la oficial.</summary>
     public string? BaseUrl { get; set; }
 
-    /// <summary>Esfuerzo de razonamiento: low, medium, high, xhigh o max.</summary>
-    public string Effort { get; set; } = "medium";
-
+    /// <summary>Máximo de tokens de la respuesta (MaxOutputTokens).</summary>
     public int MaxTokens { get; set; } = 4000;
 
     public int TimeoutSeconds { get; set; } = 120;

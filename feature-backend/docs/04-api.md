@@ -9,13 +9,13 @@
 | Entorno | URL base | Cómo se inicia |
 |---|---|---|
 | Desarrollo | `http://localhost:5080` | `dotnet run --project feature-backend/src` |
-| Docker Compose | La que publique el servicio `api` (solo en 127.0.0.1) | Lo define A en `feature-infraestructura/docker` |
+| Docker Compose | `http://127.0.0.1:5080` (servicio `api`, solo en 127.0.0.1) | `docker compose -f feature-infraestructura/docker/docker-compose.yml up --build -d` con `POSTGRES_PASSWORD` y `AI_API_KEY` definidas en la terminal (RFC-005) |
 
 - **Autenticación:** no hay en la Fase 1 ni en la 2. La API debe publicarse solo en 127.0.0.1.
 - **CORS:** los orígenes de `Cors:AllowedOrigins` (por defecto `http://127.0.0.1:8080` y `http://localhost:8080`), con los métodos GET, POST, PUT y DELETE y la cabecera `Content-Type`.
 - **Formato:** JSON en camelCase. Los errores usan ProblemDetails (RFC 9457): `type`, `title`, `status`, `detail` y, en los errores de validación, `errors` por campo.
 - **Límites:** el cuerpo de cualquier petición es de 1 MB como máximo (413 si se supera).
-- **Configuración del asistente:** sección `Ai` de appsettings (`Provider`, `Model`, `BaseUrl`, `Effort`, `MaxTokens`, `TimeoutSeconds`). La clave solo se lee de la variable de entorno `AI_API_KEY` (o de user-secrets `Ai:ApiKey` en desarrollo).
+- **Configuración del asistente:** sección `Ai` de appsettings (`Provider` = `gemini`, `Model` = `gemini-3.5-flash-lite`, `BaseUrl`, `MaxTokens`, `TimeoutSeconds`). El proveedor es la API de Gemini en su nivel gratuito, con el SDK oficial `Google.GenAI`. La clave solo se lee de la variable de entorno `AI_API_KEY` (o de user-secrets `Ai:ApiKey` en desarrollo).
 
 ## Endpoints
 
@@ -28,7 +28,7 @@
 | GET | `/api/projects/{id}/consent` | — | 200 `Consent` | 404 |
 | PUT | `/api/projects/{id}/consent` | Sin cuerpo | 200 `Consent` (otorgado para el proveedor configurado) | 404 |
 | DELETE | `/api/projects/{id}/consent` | — | 200 `Consent` (revocado) | 404 |
-| POST | `/api/scans/{id}/assistant` | `{ "question": "..." }` de 3 a 1000 caracteres | 200 `AssistantAnswer` | 400, 403, 404, 502, 503 |
+| POST | `/api/scans/{id}/assistant` | `{ "question": "..." }` de 3 a 1000 caracteres | 200 `AssistantAnswer` | 400, 403, 404, 429, 502, 503 |
 | GET | `/health` | — | 200 `Healthy` o 503 `Unhealthy` (según la base de datos) | — |
 
 ### Validación de `POST /api/scans` (400)
@@ -49,7 +49,8 @@
 | 400 | Falta la pregunta, tiene menos de 3 caracteres o más de 1000 |
 | 403 | El proyecto no tiene consentimiento vigente para el proveedor configurado. No se llama a la IA |
 | 404 | El escaneo no existe |
-| 502 | El proveedor no respondió dentro de `Ai:TimeoutSeconds`, respondió con error o rechazó la consulta |
+| 429 | El proveedor rechazó la consulta por límite de uso (cuota del nivel gratuito de Gemini). No hay reintentos automáticos: la web debe pedir al usuario que espere y vuelva a intentarlo |
+| 502 | Tras hasta 3 intentos ante errores 5xx (por ejemplo 503 por alta demanda), el proveedor sigue fallando; o no respondió dentro de `Ai:TimeoutSeconds`, respondió con error, bloqueó la consulta o la respuesta (filtros de seguridad) o la cortó (límite de tokens) |
 | 503 | No hay clave de IA (`AI_API_KEY`) o el proveedor configurado no está soportado |
 
 ### Tipos
@@ -147,8 +148,8 @@ PUT /api/projects/0bfe1944-4b63-45a5-bed8-2986c49b72b2/consent
 {
   "projectId": "0bfe1944-4b63-45a5-bed8-2986c49b72b2",
   "granted": true,
-  "provider": "anthropic",
-  "currentProvider": "anthropic",
+  "provider": "gemini",
+  "currentProvider": "gemini",
   "grantedAt": "2026-12-02T19:30:00+00:00",
   "revokedAt": null
 }

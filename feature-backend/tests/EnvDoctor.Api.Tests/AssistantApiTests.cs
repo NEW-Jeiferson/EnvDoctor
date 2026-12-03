@@ -55,7 +55,7 @@ public class AssistantApiTests : IDisposable
         var granted = await (await _client.PutAsync($"/api/projects/{projectId}/consent", null))
             .Content.ReadFromJsonAsync<JsonObject>();
         Assert.True(granted!["granted"]!.GetValue<bool>());
-        Assert.Equal("anthropic", granted["provider"]!.GetValue<string>());
+        Assert.Equal("gemini", granted["provider"]!.GetValue<string>());
 
         var revoked = await (await _client.DeleteAsync($"/api/projects/{projectId}/consent"))
             .Content.ReadFromJsonAsync<JsonObject>();
@@ -118,6 +118,21 @@ public class AssistantApiTests : IDisposable
         var response = await _client.PostAsJsonAsync($"/api/scans/{scanId}/assistant", Question());
 
         Assert.Equal(HttpStatusCode.BadGateway, response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Limite_de_uso_del_proveedor_devuelve_429()
+    {
+        var (scanId, projectId) = await CreateScanAsync();
+        await _client.PutAsync($"/api/projects/{projectId}/consent", null);
+        _factory.Ai.RateLimited = true;
+
+        var response = await _client.PostAsJsonAsync($"/api/scans/{scanId}/assistant", Question());
+
+        Assert.Equal(HttpStatusCode.TooManyRequests, response.StatusCode);
+        var problem = await response.Content.ReadFromJsonAsync<JsonObject>();
+        Assert.Equal(429, problem!["status"]!.GetValue<int>());
+        Assert.Contains("límite de uso", problem["detail"]!.GetValue<string>());
     }
 
     [Fact]

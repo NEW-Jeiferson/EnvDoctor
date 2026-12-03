@@ -1,36 +1,41 @@
 using System.Text.Json;
-using Anthropic;
-using Anthropic.Models.Beta.Messages;
+using System.Text.Json.Nodes;
+using Google.GenAI;
+using Google.GenAI.Types;
 using Microsoft.Extensions.Options;
 
 namespace EnvDoctor.Api.Ai;
 
 /// <summary>
-/// Cliente de IA con el SDK oficial de Anthropic. Usa salida estructurada (JSON con answer y citations)
-/// y el respaldo de servidor ante rechazos ("fallbacks: default").
+/// Cliente de IA con el SDK oficial de Google (paquete Google.GenAI) para la API de Gemini.
+/// Pide salida JSON estructurada (answer y citations) y traduce los errores del proveedor:
+/// límite de uso (429) a <see cref="AiRateLimitedException"/>; el resto, a <see cref="AiUnavailableException"/> (502).
 /// </summary>
-public sealed class AiClient : IAiClient
+public sealed class AiClient : IAiClient, IDisposable
 {
-    private const string FallbackBeta = "server-side-fallback-2026-07-01";
+    public const string SupportedProvider = "gemini";
+
+    /// <summary>Intentos en total (el primero y dos reintentos) ante errores 5xx del proveedor.</summary>
+    public const int RetryAttempts = 3;
 
     private readonly AiOptions _options;
     private readonly string? _apiKey;
     private readonly ILogger<AiClient> _logger;
-    private readonly Lazy<AnthropicClient> _client;
+    private readonly Lazy<Client> _client;
 
     public AiClient(IOptions<AiOptions> options, ILogger<AiClient> logger)
     {
         _options = options.Value;
         _apiKey = _options.ResolveApiKey();
         _logger = logger;
-        _client = new Lazy<AnthropicClient>(CreateClient);
+        _client = new Lazy<Client>(CreateClient);
     }
 
     public string Provider => _options.Provider;
 
     public bool IsConfigured =>
         !string.IsNullOrWhiteSpace(_apiKey)
-        && string.Equals(_options.Provider, "anthropic", StringComparison.OrdinalIgnoreCase);
+        && string.Equals(_options.Provider, SupportedProvider, StringComparison.OrdinalIgnoreCase);
 
     public async Task<AiCompletion> CompleteAsync(AiRequest request, CancellationToken ct)
     {
@@ -39,42 +44,72 @@ public sealed class AiClient : IAiClient
             throw new AiUnavailableException("El proveedor de IA no está configurado.");
         }
 
-        BetaMessage response;
+        var config = new GenerateContentConfig
+        {
+            SystemInstruction = new Content { Parts = [new Part { Text = request.SystemPrompt }] },
+            MaxOutputTokens = _options.MaxTokens,
+            ResponseMimeType = "application/json",
+            ResponseJsonSchema = JsonNode.Parse(AnswerSchema),
+        };
+
+        GenerateContentResponse response;
         try
         {
-            response = await _client.Value.Beta.Messages.Create(new MessageCreateParams
-            {
-                Model = _options.Model,
-                MaxTokens = _options.MaxTokens,
-                Betas = [FallbackBeta],
-                Fallbacks = new Default(),
-                System = request.SystemPrompt,
-                OutputConfig = new BetaOutputConfig
-                {
-                    Effort = _options.Effort,
-                    Format = new BetaJsonOutputFormat { Schema = AnswerSchema },
-                },
-                Messages = [new BetaUserMessageParam { Content = request.UserPrompt }],
-            }, ct);
+            response = await _client.Value.Models.GenerateContentAsync(_options.Model, request.UserPrompt, config, ct);
+        }
+        catch (ApiException ex) when (ex.StatusCode == StatusCodes.Status429TooManyRequests)
+        {
+            // Solo el código: ni la clave, ni la pregunta, ni los hallazgos van al log.
+            _logger.LogWarning("El proveedor de IA rechazó la petición por límite de uso (HTTP {Status}).", ex.StatusCode);
+            throw new AiRateLimitedException("Se alcanzó el límite de uso del proveedor de IA.", ex);
         }
         catch (Exception ex) when (!ct.IsCancellationRequested)
         {
-            // Incluye el tiempo de espera agotado (TaskCanceledException sin que el cliente cancele): 502.
+            // Incluye el tiempo de espera agotado (cancelación sin que el cliente cancele): 502.
             // Si el cliente canceló la petición, la excepción se propaga.
-            // Solo el tipo de error: el texto enviado no se registra.
-            _logger.LogWarning("Fallo al llamar al proveedor de IA: {Error}", ex.GetType().Name);
+            _logger.LogWarning(
+                "Fallo al llamar al proveedor de IA: {Error} (HTTP {Status}).",
+                ex.GetType().Name,
+                (ex as ApiException)?.StatusCode);
             throw new AiUnavailableException("El proveedor de IA no respondió.", ex);
         }
 
-        if (response.StopReason == "refusal")
+        return Parse(ExtractText(response));
+    }
+
+    /// <summary>
+    /// Devuelve el texto de la respuesta. Una consulta bloqueada por los filtros, una respuesta cortada
+    /// (límite de tokens) o vacía no se puede usar: se trata como error del proveedor (502).
+    /// </summary>
+    private string ExtractText(GenerateContentResponse response)
+    {
+        if (response.PromptFeedback?.BlockReason is { } blocked)
         {
-            throw new AiUnavailableException("El proveedor de IA rechazó la consulta.");
+            _logger.LogWarning("El proveedor de IA bloqueó la consulta ({Reason}).", blocked.Value);
+            throw new AiUnavailableException("El proveedor de IA bloqueó la consulta.");
         }
 
-        var text = string.Concat(response.Content
-            .Select(b => b.TryPickText(out var t) ? t.Text : string.Empty));
+        var candidate = response.Candidates?.FirstOrDefault()
+            ?? throw new AiUnavailableException("El proveedor de IA no devolvió ninguna respuesta.");
 
-        return Parse(text);
+        var finish = candidate.FinishReason?.Value;
+        if (finish is not null
+            && finish != FinishReason.Stop.Value
+            && finish != FinishReason.FinishReasonUnspecified.Value)
+        {
+            _logger.LogWarning("La respuesta del proveedor de IA terminó con {Reason}.", finish);
+            throw new AiUnavailableException(finish == FinishReason.MaxTokens.Value
+                ? "La respuesta del proveedor de IA quedó cortada."
+                : "El proveedor de IA bloqueó o no completó la respuesta.");
+        }
+
+        var text = response.Text;
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            throw new AiUnavailableException("El proveedor de IA devolvió una respuesta vacía.");
+        }
+
+        return text;
     }
 
     /// <summary>Interpreta el JSON del modelo. Si no es JSON válido, devuelve el texto sin citas.</summary>
@@ -115,48 +150,60 @@ public sealed class AiClient : IAiClient
         }
     }
 
-    private AnthropicClient CreateClient()
+    private Client CreateClient()
     {
-        if (string.IsNullOrWhiteSpace(_options.BaseUrl))
+        var http = new HttpOptions
         {
-            return new AnthropicClient
+            Timeout = checked(_options.TimeoutSeconds * 1000),
+            // Reintenta solo los errores transitorios del servidor (por ejemplo 503 "high demand", frecuente en el
+            // nivel gratuito). Un 429 (límite de uso) no se reintenta: se informa de inmediato.
+            RetryOptions = new HttpRetryOptions
             {
-                ApiKey = _apiKey,
-                Timeout = TimeSpan.FromSeconds(_options.TimeoutSeconds),
-            };
+                Attempts = RetryAttempts,
+                InitialDelay = 1.0,
+                MaxDelay = 4.0,
+                HttpStatusCodes = [500, 502, 503, 504],
+            },
+        };
+
+        if (!string.IsNullOrWhiteSpace(_options.BaseUrl))
+        {
+            http.BaseUrl = _options.BaseUrl;
         }
 
-        return new AnthropicClient
-        {
-            ApiKey = _apiKey,
-            Timeout = TimeSpan.FromSeconds(_options.TimeoutSeconds),
-            BaseUrl = _options.BaseUrl,
-        };
+        // La clave se pasa de forma explícita (leída de AI_API_KEY o de user-secrets), nunca desde appsettings.
+        return new Client(apiKey: _apiKey, httpOptions: http);
     }
 
-    private static readonly Dictionary<string, JsonElement> AnswerSchema = new()
+    public void Dispose()
     {
-        ["type"] = JsonSerializer.SerializeToElement("object"),
-        ["properties"] = JsonSerializer.SerializeToElement(new
+        if (_client.IsValueCreated && _client.Value is IDisposable disposable)
         {
-            answer = new { type = "string" },
-            citations = new
-            {
-                type = "array",
-                items = new
-                {
-                    type = "object",
-                    properties = new
-                    {
-                        findingId = new { type = "string" },
-                        file = new { type = "string" },
-                    },
-                    required = new[] { "findingId", "file" },
-                    additionalProperties = false,
+            disposable.Dispose();
+        }
+    }
+
+    // Esquema de la respuesta: { answer: string, citations: [{ findingId: string, file: string }] }.
+    private const string AnswerSchema = """
+        {
+          "type": "object",
+          "properties": {
+            "answer": { "type": "string" },
+            "citations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "findingId": { "type": "string" },
+                  "file": { "type": "string" }
                 },
-            },
-        }),
-        ["required"] = JsonSerializer.SerializeToElement(new[] { "answer", "citations" }),
-        ["additionalProperties"] = JsonSerializer.SerializeToElement(false),
-    };
+                "required": ["findingId", "file"],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": ["answer", "citations"],
+          "additionalProperties": false
+        }
+        """;
 }
