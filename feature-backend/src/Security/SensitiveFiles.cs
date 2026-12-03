@@ -6,12 +6,12 @@ namespace EnvDoctor.Api.Security;
 /// </summary>
 public static class SensitiveFiles
 {
-    private static readonly string[] Extensions = [".pem", ".key", ".pfx", ".p12"];
+    private static readonly string[] Extensions = [".env", ".pem", ".key", ".pfx", ".p12"];
     private static readonly string[] Prefixes = [".env", "id_rsa", "id_dsa", "id_ecdsa", "id_ed25519", "credentials", "secrets"];
 
     /// <summary>Lista legible de los patrones excluidos (se muestra en la documentación y al modelo).</summary>
     public static readonly string[] Patterns =
-        [".env*", "*.pem", "*.key", "*.pfx", "*.p12", "id_rsa*", "id_dsa*", "id_ecdsa*", "id_ed25519*", "credentials*", "secrets*"];
+        [".env*", "*.env", "*.pem", "*.key", "*.pfx", "*.p12", "id_rsa*", "id_dsa*", "id_ecdsa*", "id_ed25519*", "credentials*", "secrets*"];
 
     public static bool IsSensitive(string? path)
     {

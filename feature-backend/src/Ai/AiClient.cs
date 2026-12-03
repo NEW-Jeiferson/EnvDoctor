@@ -57,8 +57,10 @@ public sealed class AiClient : IAiClient
                 Messages = [new BetaUserMessageParam { Content = request.UserPrompt }],
             }, ct);
         }
-        catch (Exception ex) when (ex is not OperationCanceledException)
+        catch (Exception ex) when (!ct.IsCancellationRequested)
         {
+            // Incluye el tiempo de espera agotado (TaskCanceledException sin que el cliente cancele): 502.
+            // Si el cliente canceló la petición, la excepción se propaga.
             // Solo el tipo de error: el texto enviado no se registra.
             _logger.LogWarning("Fallo al llamar al proveedor de IA: {Error}", ex.GetType().Name);
             throw new AiUnavailableException("El proveedor de IA no respondió.", ex);

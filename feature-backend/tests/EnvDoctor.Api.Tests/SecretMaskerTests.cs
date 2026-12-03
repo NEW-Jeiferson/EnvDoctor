@@ -86,6 +86,87 @@ public class SecretMaskerTests
         Assert.False(SecretMasker.ContainsSecret(text));
     }
 
+    // Casos de la revisión del RFC-006: antes pasaban completos o a medias.
+
+    [Theory]
+    [InlineData("Password=\"mi clave falsa\"", "Password=\"[OCULTO]\"")]
+    [InlineData("Password='mi clave falsa'", "Password='[OCULTO]'")]
+    [InlineData("{ \"ApiKey\": \"falso,resto123\" }", "{ \"ApiKey\": \"[OCULTO]\" }")]
+    [InlineData("{\"token\": \"con \\\"comilla\\\" falsa\", \"otro\": 1}", "{\"token\": \"[OCULTO]\", \"otro\": 1}")]
+    public void Oculta_valores_entre_comillas_hasta_la_comilla_de_cierre(string text, string expected)
+    {
+        Assert.Equal(expected, SecretMasker.MaskText(text));
+    }
+
+    [Theory]
+    [InlineData("Authorization: Bearer abcdef123456falso", "Authorization: Bearer [OCULTO]")]
+    [InlineData("Authorization: Basic ZmFsc286ZmFsc28=", "Authorization: Basic [OCULTO]")]
+    [InlineData("\"Authorization\": \"Bearer abcdef123456falso\"", "\"Authorization\": \"Bearer [OCULTO]\"")]
+    [InlineData("curl -H 'Authorization: bearer abcdef123456falso' api", "curl -H 'Authorization: bearer [OCULTO]' api")]
+    public void Oculta_tokens_de_autorizacion(string text, string expected)
+    {
+        Assert.Equal(expected, SecretMasker.MaskText(text));
+    }
+
+    [Theory]
+    [InlineData("redis://:clavefalsa@host:6379", "redis://:[OCULTO]@host:6379")]
+    [InlineData("amqp://usuario:clavefalsa@cola:5672/vhost", "amqp://usuario:[OCULTO]@cola:5672/vhost")]
+    public void Oculta_credenciales_en_url_con_y_sin_usuario(string text, string expected)
+    {
+        Assert.Equal(expected, SecretMasker.MaskText(text));
+    }
+
+    [Theory]
+    [InlineData("AccountName=prueba;AccountKey=ZmFsc2FmYWxzYQ==;EndpointSuffix=core.windows.net",
+        "AccountName=prueba;AccountKey=[OCULTO];EndpointSuffix=core.windows.net")]
+    [InlineData("Endpoint=sb://prueba/;SharedAccessKeyName=raiz;SharedAccessKey=ZmFsc2E=",
+        "Endpoint=sb://prueba/;SharedAccessKeyName=raiz;SharedAccessKey=[OCULTO]")]
+    public void Oculta_claves_de_azure(string text, string expected)
+    {
+        Assert.Equal(expected, SecretMasker.MaskText(text));
+    }
+
+    [Theory]
+    [InlineData("La contraseña: falsa123", "La contraseña: [OCULTO]")]
+    [InlineData("contrasena=falsa123", "contrasena=[OCULTO]")]
+    [InlineData("Clave: falsa123", "Clave: [OCULTO]")]
+    [InlineData("password: falsa123", "password: [OCULTO]")]
+    public void Oculta_contrasenas_y_claves_en_espanol(string text, string expected)
+    {
+        Assert.Equal(expected, SecretMasker.MaskText(text));
+    }
+
+    [Fact]
+    public void Oculta_claves_de_google()
+    {
+        var fakeGoogle = "AI" + "za" + "Sy" + new string('F', 33);
+
+        var masked = SecretMasker.MaskText($"GOOGLE_MAPS={fakeGoogle} en config.js");
+
+        Assert.DoesNotContain(fakeGoogle, masked);
+        Assert.Equal("GOOGLE_MAPS=[OCULTO] en config.js", masked);
+    }
+
+    [Fact]
+    public void Oculta_todo_el_valor_aunque_empiece_con_una_clave_conocida()
+    {
+        var masked = SecretMasker.MaskText("api_key = \"" + FakeOpenAiStyle + ", resto-falso\"");
+
+        Assert.Equal("api_key = \"[OCULTO]\"", masked);
+    }
+
+    [Theory]
+    [InlineData("Password=\"\"")]
+    [InlineData("password=[OCULTO]")]
+    [InlineData("Authorization: falta")]
+    [InlineData("La clave del problema está en global.json.")]
+    [InlineData("Usa https://example.com/docs para más información.")]
+    [InlineData("Revisa la cabecera Authorization en la documentación.")]
+    public void No_cambia_textos_sin_secreto_ni_lo_ya_oculto(string text)
+    {
+        Assert.Equal(text, SecretMasker.MaskText(text));
+    }
+
     [Fact]
     public void Acepta_null()
     {
@@ -102,7 +183,10 @@ public class SecretMaskerTests
     [InlineData("home/.ssh/id_rsa", true)]
     [InlineData("credentials.json", true)]
     [InlineData("secrets.yaml", true)]
+    [InlineData("deploy/prod.env", true)]
+    [InlineData("LOCAL.ENV", true)]
     [InlineData("src/App.csproj", false)]
+    [InlineData("src/environment.ts", false)]
     [InlineData("package.json", false)]
     [InlineData("docs/environment.md", false)]
     [InlineData(null, false)]

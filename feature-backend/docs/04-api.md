@@ -49,7 +49,7 @@
 | 400 | Falta la pregunta, tiene menos de 3 caracteres o más de 1000 |
 | 403 | El proyecto no tiene consentimiento vigente para el proveedor configurado. No se llama a la IA |
 | 404 | El escaneo no existe |
-| 502 | El proveedor no respondió, respondió con error o rechazó la consulta |
+| 502 | El proveedor no respondió dentro de `Ai:TimeoutSeconds`, respondió con error o rechazó la consulta |
 | 503 | No hay clave de IA (`AI_API_KEY`) o el proveedor configurado no está soportado |
 
 ### Tipos

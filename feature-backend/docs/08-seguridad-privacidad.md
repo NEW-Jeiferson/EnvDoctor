@@ -20,7 +20,7 @@ Archivos que se consideran sensibles por su nombre (sin importar la carpeta):
 
 | Patrón | Ejemplos |
 |---|---|
-| `.env*` | `.env`, `.env.production` |
+| `.env*`, `*.env` | `.env`, `.env.production`, `prod.env` |
 | `*.pem`, `*.key` | certificados y claves privadas |
 | `*.pfx`, `*.p12` | almacenes de certificados |
 | `id_rsa*`, `id_dsa*`, `id_ecdsa*`, `id_ed25519*` | claves SSH |
@@ -40,11 +40,12 @@ Los logs de la API no incluyen el texto de hallazgos, preguntas ni respuestas; a
 
 | Qué detecta | Ejemplo (falso) | Resultado |
 |---|---|---|
-| Claves con prefijo conocido: `sk-…`, `AKIA…`/`ASIA…`, `ghp_`/`gho_`/`ghu_`/`ghs_`/`ghr_…`, `github_pat_…`, `xoxb-…` | `sk-proj-aaaa…` | `[OCULTO]` |
+| Claves con prefijo conocido: `sk-…`, `AKIA…`/`ASIA…`, `ghp_`/`gho_`/`ghu_`/`ghs_`/`ghr_…`, `github_pat_…`, `xoxb-…`, `glpat-…` y claves de Google (`AIza` + 35 caracteres) | `sk-proj-aaaa…` | `[OCULTO]` |
 | Tokens JWT | `eyJhbGci….eyJzdWIi….firma` | `[OCULTO]` |
-| Asignaciones cuyo nombre contiene password, passwd, pwd, secret, token, api key, access key, private key o client secret, con `=` o `:` y con o sin comillas | `DB_PASSWORD=valor`, `"token": "valor"` | `DB_PASSWORD=[OCULTO]`, `"token": "[OCULTO]"` |
-| Contraseña en cadenas de conexión | `Host=db;Password=valor;` | `Host=db;Password=[OCULTO];` |
-| Credenciales en URL | `postgres://app:valor@db/app` | `postgres://app:[OCULTO]@db/app` |
+| Cabeceras de autenticación (`Authorization: Bearer`, `Basic`, `Token` o `Digest`, y `Bearer` suelto) | `Authorization: Bearer valor-falso` | `Authorization: Bearer [OCULTO]` |
+| Asignaciones cuyo nombre contiene password, passwd, pwd, secret, token, api key, access key, account key, private key, client secret, contraseña o clave, con `=` o `:`. Si el valor va entre comillas se oculta completo hasta la comilla de cierre, con espacios y comas. Los nombres que terminan en `Name` (como `SharedAccessKeyName`) no se ocultan | `DB_PASSWORD=valor`, `Password="mi valor"`, `"ApiKey": "a,b"`, `La contraseña: valor` | `DB_PASSWORD=[OCULTO]`, `Password="[OCULTO]"`, `"ApiKey": "[OCULTO]"`, `La contraseña: [OCULTO]` |
+| Contraseñas y claves en cadenas de conexión (incluidas `AccountKey` y `SharedAccessKey` de Azure) | `Host=db;Password=valor;`, `AccountKey=valor;` | `Host=db;Password=[OCULTO];`, `AccountKey=[OCULTO];` |
+| Credenciales en URL, con o sin usuario | `postgres://app:valor@db/app`, `redis://:valor@host:6379` | `postgres://app:[OCULTO]@db/app`, `redis://:[OCULTO]@host:6379` |
 | Claves privadas PEM | `-----BEGIN PRIVATE KEY----- …` | `[OCULTO]` |
 
 Criterios:
