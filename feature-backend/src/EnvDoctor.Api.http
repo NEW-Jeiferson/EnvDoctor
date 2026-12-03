@@ -33,3 +33,26 @@ GET {{api}}/api/scans?project=mi-proyecto&page=1&pageSize=20
 GET {{api}}/api/projects
 
 ###
+
+# Reemplaza los ids por los que devolvieron las peticiones anteriores.
+@projectId = 00000000-0000-0000-0000-000000000000
+@scanId = 00000000-0000-0000-0000-000000000000
+
+GET {{api}}/api/projects/{{projectId}}/consent
+
+###
+
+PUT {{api}}/api/projects/{{projectId}}/consent
+
+###
+
+POST {{api}}/api/scans/{{scanId}}/assistant
+Content-Type: application/json
+
+{ "question": "¿Por qué no compila el proyecto?" }
+
+###
+
+DELETE {{api}}/api/projects/{{projectId}}/consent
+
+###

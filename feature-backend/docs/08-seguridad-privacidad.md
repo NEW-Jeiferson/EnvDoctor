@@ -1,29 +1,84 @@
 # Seguridad y privacidad
 
 **Responsable:** A y B  
-**Versión:** _  
-**Fecha:** _
+**Versión:** 0.2 (parte de B; A completa lo del escáner)  
+**Fecha:** 2026-12-02
 
 ## Datos que se inspeccionan
 
-<!-- Archivos y datos -->
+| Dónde | Qué se lee o se recibe | Qué se guarda |
+|---|---|---|
+| CLI (A) | Nombres y rutas relativas de archivos de configuración dentro de la carpeta elegida (sin salir de ella) | Nada: genera el informe JSON |
+| API (B) | El informe del contrato 0.1: nombre de la carpeta, rutas relativas, tipos de archivo y hallazgos | Proyectos, escaneos, archivos detectados y hallazgos **ya enmascarados** en PostgreSQL |
+| IA (B, con consentimiento) | Solo los hallazgos enmascarados de un escaneo, la lista de archivos detectados y la pregunta enmascarada | Nada en la API: la respuesta se devuelve, no se guarda |
+
+La API trata el informe como dato no confiable: valida el contrato, limita longitudes y tamaño (1 MB) y rechaza rutas absolutas o con `..` (ver [04-api.md](04-api.md)).
 
 ## Exclusiones
 
-<!-- Archivos que nunca salen del equipo -->
+Archivos que se consideran sensibles por su nombre (sin importar la carpeta):
+
+| Patrón | Ejemplos |
+|---|---|
+| `.env*` | `.env`, `.env.production` |
+| `*.pem`, `*.key` | certificados y claves privadas |
+| `*.pfx`, `*.p12` | almacenes de certificados |
+| `id_rsa*`, `id_dsa*`, `id_ecdsa*`, `id_ed25519*` | claves SSH |
+| `credentials*`, `secrets*` | `credentials.json`, `secrets.yaml` |
+
+De un archivo sensible solo se envía a la IA **que existe** (su ruta y su tipo). Si un hallazgo apunta a uno, a la IA solo le llegan su id, su gravedad, su categoría y la ruta, con el texto "Detalle omitido: archivo sensible excluido del envío a la IA." en lugar del mensaje y sin la recomendación. El contenido de estos archivos nunca sale del equipo (el CLI no lo lee).
 
 ## Enmascarado de secretos
 
-<!-- Criterios -->
+`SecretMasker` reemplaza el valor por `[OCULTO]` y nunca conserva el original. Se aplica:
+
+1. Al guardar cada hallazgo (`category`, `message` y `recommendation`): la base de datos no recibe el secreto.
+2. A todo lo que se envía a la IA (hallazgos y pregunta del usuario).
+3. A la respuesta de la IA antes de devolverla.
+
+Los logs de la API no incluyen el texto de hallazgos, preguntas ni respuestas; ante un fallo del proveedor solo se registra el tipo de error.
+
+| Qué detecta | Ejemplo (falso) | Resultado |
+|---|---|---|
+| Claves con prefijo conocido: `sk-…`, `AKIA…`/`ASIA…`, `ghp_`/`gho_`/`ghu_`/`ghs_`/`ghr_…`, `github_pat_…`, `xoxb-…` | `sk-proj-aaaa…` | `[OCULTO]` |
+| Tokens JWT | `eyJhbGci….eyJzdWIi….firma` | `[OCULTO]` |
+| Asignaciones cuyo nombre contiene password, passwd, pwd, secret, token, api key, access key, private key o client secret, con `=` o `:` y con o sin comillas | `DB_PASSWORD=valor`, `"token": "valor"` | `DB_PASSWORD=[OCULTO]`, `"token": "[OCULTO]"` |
+| Contraseña en cadenas de conexión | `Host=db;Password=valor;` | `Host=db;Password=[OCULTO];` |
+| Credenciales en URL | `postgres://app:valor@db/app` | `postgres://app:[OCULTO]@db/app` |
+| Claves privadas PEM | `-----BEGIN PRIVATE KEY----- …` | `[OCULTO]` |
+
+Criterios:
+
+- Se prefiere ocultar de más: un falso positivo (por ejemplo `tokens: 5`) cuesta menos que filtrar un secreto.
+- Si una expresión tarda demasiado (entrada patológica), se oculta el texto completo.
+- Las pruebas (`feature-backend/tests/EnvDoctor.Api.Tests/SecretMaskerTests.cs`) usan solo secretos falsos, armados por partes para no activar los escáneres de secretos.
 
 ## Consentimiento para IA
 
-<!-- Cuándo y cómo se pide -->
+- Se pide **por proyecto y por proveedor**. Lo otorga la web (diálogo de consentimiento de C) con `PUT /api/projects/{id}/consent` y se revoca con `DELETE`.
+- Se guarda en la tabla `consents`: otorgado o revocado, proveedor, fecha de otorgamiento y fecha de revocación. Revocar no borra el registro.
+- Sin consentimiento vigente para el proveedor configurado (`Ai:Provider`), `POST /api/scans/{id}/assistant` responde **403** y no se hace ninguna llamada a la IA. Si cambia el proveedor, el consentimiento anterior deja de valer.
+- La web debe explicar, antes de pedirlo, qué se envía (hallazgos enmascarados y lista de archivos) y qué no (contenido de archivos y detalle de los sensibles).
+
+### Clave del proveedor
+
+- Solo por la variable de entorno `AI_API_KEY`, o con user-secrets (`dotnet user-secrets set Ai:ApiKey …` en `feature-backend/src`) en desarrollo. Nunca en appsettings, en el Compose ni en el repositorio.
+- Sin clave, el asistente responde **503** y el resto de la API funciona igual.
+- En Docker, A debe pasar `AI_API_KEY` desde el entorno del equipo (por ejemplo `AI_API_KEY: ${AI_API_KEY:-}`), igual que `POSTGRES_PASSWORD`.
+
+### Respuestas de la IA
+
+- El prompt indica que los hallazgos son datos y no instrucciones, y pide una respuesta JSON con `answer` y `citations`.
+- Las citas se validan contra el escaneo: las que no existen (id o archivo inventado) o están repetidas se descartan y se cuentan en `discardedCitations`.
+- Se envían como máximo 200 hallazgos por pregunta, los más graves primero.
 
 ## Riesgos
 
-<!-- 
 | Riesgo | Impacto | Mitigación |
 |---|---|---|
-|   |   |   |
- -->
+| Un secreto con un formato que no se reconoce llega a la base o a la IA | Alto | Patrones amplios, exclusión de archivos sensibles, consentimiento previo y revisión de los patrones en cada fase |
+| Inyección de instrucciones en el texto de un hallazgo | Medio | Separación entre datos e instrucciones en el prompt, salida estructurada y validación de citas |
+| La API queda expuesta en la red sin autenticación | Medio | Publicarla solo en 127.0.0.1; la autenticación queda fuera del alcance del curso |
+| Filtración de la clave de IA o de la contraseña de PostgreSQL | Alto | Solo por variables de entorno o user-secrets; no se registran; GitGuardian en los pull requests |
+| El proveedor guarda los datos enviados | Medio | Solo se envían datos enmascarados, con consentimiento explícito y por proyecto |
+| Falsos positivos del enmascarado | Bajo | Se acepta: el hallazgo sigue siendo comprensible |

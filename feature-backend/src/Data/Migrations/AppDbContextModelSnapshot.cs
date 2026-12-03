@@ -22,6 +22,40 @@ namespace EnvDoctor.Api.Data.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("EnvDoctor.Api.Data.Entities.ConsentRecord", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("Granted")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTimeOffset?>("GrantedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("ProjectId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Provider")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<DateTimeOffset?>("RevokedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProjectId")
+                        .IsUnique();
+
+                    b.ToTable("consents", (string)null);
+                });
+
             modelBuilder.Entity("EnvDoctor.Api.Data.Entities.FindingRecord", b =>
                 {
                     b.Property<Guid>("Id")
@@ -146,6 +180,17 @@ namespace EnvDoctor.Api.Data.Migrations
                     b.ToTable("scanned_files", (string)null);
                 });
 
+            modelBuilder.Entity("EnvDoctor.Api.Data.Entities.ConsentRecord", b =>
+                {
+                    b.HasOne("EnvDoctor.Api.Data.Entities.Project", "Project")
+                        .WithOne("Consent")
+                        .HasForeignKey("EnvDoctor.Api.Data.Entities.ConsentRecord", "ProjectId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Project");
+                });
+
             modelBuilder.Entity("EnvDoctor.Api.Data.Entities.FindingRecord", b =>
                 {
                     b.HasOne("EnvDoctor.Api.Data.Entities.ScanRecord", "ScanRecord")
@@ -181,6 +226,8 @@ namespace EnvDoctor.Api.Data.Migrations
 
             modelBuilder.Entity("EnvDoctor.Api.Data.Entities.Project", b =>
                 {
+                    b.Navigation("Consent");
+
                     b.Navigation("Scans");
                 });
 

@@ -9,9 +9,22 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<ScanRecord> Scans => Set<ScanRecord>();
     public DbSet<ScannedFile> ScannedFiles => Set<ScannedFile>();
     public DbSet<FindingRecord> Findings => Set<FindingRecord>();
+    public DbSet<ConsentRecord> Consents => Set<ConsentRecord>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<ConsentRecord>(e =>
+        {
+            e.ToTable("consents");
+            e.HasKey(c => c.Id);
+            e.Property(c => c.Provider).HasMaxLength(ConsentRecord.ProviderMaxLength).IsRequired();
+            e.HasOne(c => c.Project)
+                .WithOne(p => p.Consent)
+                .HasForeignKey<ConsentRecord>(c => c.ProjectId)
+                .OnDelete(DeleteBehavior.Cascade);
+            e.HasIndex(c => c.ProjectId).IsUnique();
+        });
+
         modelBuilder.Entity<Project>(e =>
         {
             e.ToTable("projects");

@@ -11,4 +11,5 @@ public class Project
     public DateTimeOffset? LastScanAt { get; set; }
 
     public List<ScanRecord> Scans { get; set; } = [];
+    public ConsentRecord? Consent { get; set; }
 }
