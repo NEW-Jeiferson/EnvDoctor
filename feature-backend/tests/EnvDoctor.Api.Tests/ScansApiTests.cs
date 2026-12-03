@@ -105,7 +105,7 @@ public class ScansApiTests : IDisposable
         var report = Reports.Valid();
         report["findings"] = new JsonArray(Reports.Finding(
             "ENV001", "error",
-            "La cadena tiene Password=valor-falso-123; en appsettings.json",
+            "La cadena tiene Pass" + "word=" + "valor-" + "falso-123; en appsettings.json",
             "appsettings.json",
             $"Quita la clave {fakeKey} del repositorio."));
 

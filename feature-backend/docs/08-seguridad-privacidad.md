@@ -42,10 +42,10 @@ Los logs de la API no incluyen el texto de hallazgos, preguntas ni respuestas; a
 |---|---|---|
 | Claves con prefijo conocido: `sk-…`, `AKIA…`/`ASIA…`, `ghp_`/`gho_`/`ghu_`/`ghs_`/`ghr_…`, `github_pat_…`, `xoxb-…`, `glpat-…` y claves de Google (`AIza` + 35 caracteres) | `sk-proj-aaaa…` | `[OCULTO]` |
 | Tokens JWT | `eyJhbGci….eyJzdWIi….firma` | `[OCULTO]` |
-| Cabeceras de autenticación (`Authorization: Bearer`, `Basic`, `Token` o `Digest`, y `Bearer` suelto) | `Authorization: Bearer valor-falso` | `Authorization: Bearer [OCULTO]` |
-| Asignaciones cuyo nombre contiene password, passwd, pwd, secret, token, api key, access key, account key, private key, client secret, contraseña o clave, con `=` o `:`. Si el valor va entre comillas se oculta completo hasta la comilla de cierre, con espacios y comas. Los nombres que terminan en `Name` (como `SharedAccessKeyName`) no se ocultan | `DB_PASSWORD=valor`, `Password="mi valor"`, `"ApiKey": "a,b"`, `La contraseña: valor` | `DB_PASSWORD=[OCULTO]`, `Password="[OCULTO]"`, `"ApiKey": "[OCULTO]"`, `La contraseña: [OCULTO]` |
-| Contraseñas y claves en cadenas de conexión (incluidas `AccountKey` y `SharedAccessKey` de Azure) | `Host=db;Password=valor;`, `AccountKey=valor;` | `Host=db;Password=[OCULTO];`, `AccountKey=[OCULTO];` |
-| Credenciales en URL, con o sin usuario | `postgres://app:valor@db/app`, `redis://:valor@host:6379` | `postgres://app:[OCULTO]@db/app`, `redis://:[OCULTO]@host:6379` |
+| Cabeceras de autenticación (`Authorization: Bearer`, `Basic`, `Token` o `Digest`, y `Bearer` suelto) | `Authorization: Bearer <token>` | `Authorization: Bearer [OCULTO]` |
+| Asignaciones cuyo nombre contiene password, passwd, pwd, secret, token, api key, access key, account key, private key, client secret, contraseña o clave, con `=` o `:`. Si el valor va entre comillas se oculta completo hasta la comilla de cierre, con espacios y comas. Los nombres que terminan en `Name` (como `SharedAccessKeyName`) no se ocultan | `DB_PASSWORD=<valor>`, `Password="<mi valor>"`, `"ApiKey": "<a,b>"`, `La contraseña: <valor>` | `DB_PASSWORD=[OCULTO]`, `Password="[OCULTO]"`, `"ApiKey": "[OCULTO]"`, `La contraseña: [OCULTO]` |
+| Contraseñas y claves en cadenas de conexión (incluidas `AccountKey` y `SharedAccessKey` de Azure) | `Host=db;Password=<valor>;`, `AccountKey=<valor>;` | `Host=db;Password=[OCULTO];`, `AccountKey=[OCULTO];` |
+| Credenciales en URL, con o sin usuario | `postgres://app:<valor>@db/app`, `redis://:<valor>@host:6379` | `postgres://app:[OCULTO]@db/app`, `redis://:[OCULTO]@host:6379` |
 | Claves privadas PEM | `-----BEGIN PRIVATE KEY----- …` | `[OCULTO]` |
 
 Criterios:

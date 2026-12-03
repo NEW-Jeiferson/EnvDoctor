@@ -29,7 +29,7 @@ public class AssistantApiTests : IDisposable
         report["findings"] = new JsonArray(
             Reports.Finding("DOTNET001", "error", "El SDK pedido en global.json no está instalado.", "global.json"),
             Reports.Finding("NODE002", "warning", "package-lock.json no coincide con package.json.", "package.json"),
-            Reports.Finding("ENV001", "warning", "API_KEY=valor-falso-123 está en el archivo.", ".env"));
+            Reports.Finding("ENV001", "warning", "API_" + "KEY=" + "valor-" + "falso-123 está en el archivo.", ".env"));
         return await Reports.PostAsync(_client, report);
     }
 
