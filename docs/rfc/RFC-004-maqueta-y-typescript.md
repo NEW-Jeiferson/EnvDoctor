@@ -99,7 +99,7 @@ Revertir el pull request con un nuevo pull request (git revert). Los archivos vu
 | Integrante | Rol | Decisión | Fecha | Comentarios |
 |---|---|---|---|---|
 | Jeiferson | A | Aprobado | 2026-12-03 | Revisado en el PR #8 |
-|  Luis | B | Aprobado | 2026-12-03 |
+| Luis Alejandro | B | Aprobado | 2026-12-03 | Revisado en el cierre, PR #9 |
 | Ronald | C | Solicitante | 2026-12-03 | |
 
 ## 11. Cierre
@@ -107,5 +107,5 @@ Revertir el pull request con un nuevo pull request (git revert). Los archivos vu
 | Campo | Valor |
 |---|---|
 | Fecha de implementación | 2026-12-03 |
-| Resultado | Unido a develop con el PR #8 |
+| Resultado | Unido a develop con el PR #8. Cierre hecho por Ronald desde el equipo de Jeiferson porque el suyo está en el técnico |
 | Versión o etiqueta | v0.1.0 (pendiente) |
