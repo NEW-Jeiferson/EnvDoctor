@@ -12,7 +12,7 @@ Cada línea base es un tag anotado en `main` con formato `vX.Y.Z`. Ese tag tambi
 
 | Código | Tag | Fase | Contenido | Estado |
 |---|---|---|---|---|
-| BL-1 | v0.1.0 | 1 | A: detección de archivos de configuración con lectura limitada a la carpeta elegida, repositorio y ramas, Docker y Compose iniciales, CI básico. B: API, datos y endpoints. C: maqueta y TypeScript. Documentación de gestión de la configuración, modelo de RFC y contrato del informe. | Pendiente |
+| BL-1 | v0.1.0 | 1 | A: detección de archivos de configuración con lectura limitada a la carpeta elegida, repositorio y ramas, Docker y Compose iniciales, CI básico. B: API, datos y endpoints. C: maqueta y TypeScript. Documentación de gestión de la configuración, modelo de RFC y contrato del informe. | En revisión |
 | BL-2 | v0.2.0 | 2 | A: revisión de versiones, dependencias, Docker y puertos. B: IA, ocultar secretos y consentimiento. C: informe, chat e historial. | Pendiente |
 | BL-3 | v1.0.0 | 3 | A: pruebas, seguridad y despliegue. B: integración y correcciones. C: interfaz pulida y guion de la demostración. Documentación final. | Pendiente |
 
