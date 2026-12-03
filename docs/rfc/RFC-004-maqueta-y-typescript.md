@@ -9,9 +9,9 @@
 | Fecha | 2026-12-03 |
 | Tipo | Normal |
 | Prioridad | Alta |
-| Estado | En revisión |
+| Estado | Implementado |
 | Fase | 1 |
-| Rama y pull request | feature/frontend hacia develop, pull request pendiente |
+| Rama y pull request | feature/frontend hacia develop, PR #8 |
 
 ## 2. Descripción del cambio
 
@@ -98,14 +98,14 @@ Revertir el pull request con un nuevo pull request (git revert). Los archivos vu
 
 | Integrante | Rol | Decisión | Fecha | Comentarios |
 |---|---|---|---|---|
-| | A | | | |
-| | B | | | |
+| Jeiferson | A | Aprobado | 2026-12-03 | Revisado en el PR #8 |
+| Luis Alejandro | B | Aprobado | 2026-12-03 | Revisado en el cierre, PR #9 |
 | Ronald | C | Solicitante | 2026-12-03 | |
 
 ## 11. Cierre
 
 | Campo | Valor |
 |---|---|
-| Fecha de implementación | |
-| Resultado | |
-| Versión o etiqueta | |
+| Fecha de implementación | 2026-12-03 |
+| Resultado | Unido a develop con el PR #8. Cierre hecho por Ronald desde el equipo de Jeiferson porque el suyo está en el técnico |
+| Versión o etiqueta | v0.1.0 (pendiente) |
