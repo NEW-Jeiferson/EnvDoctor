@@ -27,6 +27,10 @@
 
 <!-- Fase 2 -->
 
+### Agregado
+
+- 2026-12-03: comprobaciones de versiones, dependencias, Docker y puertos; Dockerfile de la API y servicio `api` en el Compose (RFC-005).
+
 ## [v1.0.0]
 
 <!-- Fase 3 -->
