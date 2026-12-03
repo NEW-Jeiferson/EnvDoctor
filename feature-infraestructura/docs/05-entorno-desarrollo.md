@@ -24,6 +24,7 @@
 | Nombre | Descripción |
 |---|---|
 | POSTGRES_PASSWORD | Contraseña local de la base de datos. No se sube al repositorio |
+| AI_API_KEY | Clave del proveedor de IA (opcional; la usa el asistente). No se sube al repositorio |
 
 ## Ejecución local
 
@@ -35,14 +36,36 @@ Pruebas:
 
     dotnet test feature-infraestructura/tests/EnvDoctor.Cli.Tests
 
-Web (puerto 8080) y base de datos, en PowerShell:
+Web (puerto 8080), API (puerto 5080) y base de datos, en PowerShell:
 
     $env:POSTGRES_PASSWORD = "elige-una"
     docker compose -f feature-infraestructura/docker/docker-compose.yml up --build
+
+Para enviar un informe a la API, en PowerShell:
+
+    [Console]::OutputEncoding = [Text.Encoding]::UTF8
+    $json = dotnet run --project feature-infraestructura/src/EnvDoctor.Cli -- RUTA_DEL_PROYECTO | Out-String
+    Invoke-RestMethod -Method Post -Uri http://localhost:5080/api/scans -ContentType application/json -Body ([Text.Encoding]::UTF8.GetBytes($json))
+
+## Comprobaciones del escáner
+
+| Códigos | Qué revisa |
+|---|---|
+| SCAN001, SCAN002 | Archivos de configuración encontrados y carpetas que no se pudieron leer |
+| NET001 a NET003 | SDK de .NET instalado, global.json y TargetFramework |
+| NODE001 a NODE003 | Node.js instalado y engines.node (rangos simples) |
+| PY001, PY002 | Python instalado y requires-python |
+| DEP001 a DEP007 | package.json y su archivo de bloqueo, requirements.txt y paquetes NuGet |
+| DOCK001 a DOCK005 | Docker disponible, imágenes base y contraseñas escritas en Compose |
+| PORT001, PORT002 | Puertos publicados repetidos u ocupados |
+| RULE001 | Una comprobación no pudo completarse |
+
+El escáner solo ejecuta `dotnet --list-sdks`, `node --version`, `python --version` (`python3` fuera de Windows) y `docker version`, con límite de tiempo y fuera de la carpeta analizada. No ejecuta código ni scripts del proyecto.
 
 ## Problemas frecuentes
 
 | Síntoma | Solución |
 |---|---|
 | "Define POSTGRES_PASSWORD" | Definir la variable antes de levantar Compose |
+| El puerto 5080 está ocupado | Cerrar la API local (`dotnet run`) o cambiar el puerto en el compose |
 | El puerto 8080 está ocupado | Cerrar el proceso o cambiar el puerto en el compose |
