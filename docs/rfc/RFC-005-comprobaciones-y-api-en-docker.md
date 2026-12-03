@@ -9,9 +9,9 @@
 | Fecha | 2026-12-03 |
 | Tipo | Normal |
 | Prioridad | Alta |
-| Estado | En revisión |
+| Estado | Implementado |
 | Fase | 2 |
-| Rama y pull request | feature/infraestructura hacia develop |
+| Rama y pull request | feature/infraestructura hacia develop (pull request #14) |
 
 ## 2. Descripción del cambio
 
@@ -78,13 +78,13 @@ Revertir el pull request con un nuevo pull request (git revert). El Compose vuel
 | Integrante | Rol | Decisión | Fecha | Comentarios |
 |---|---|---|---|---|
 | NEW-Jeiferson | A | Solicitante | 2026-12-03 | |
-| | B | | | |
-| | C | | | |
+| Luis Alejandro | B | Sin revisión | | |
+| Ronald | C | Aprobado | 2026-12-03 | Aprobó el pull request #14 |
 
 ## 11. Cierre
 
 | Campo | Valor |
 |---|---|
-| Fecha de implementación | |
-| Resultado | |
-| Versión o etiqueta | |
+| Fecha de implementación | 2026-12-03 |
+| Resultado | Unido a develop con el pull request #14. Antes del pull request: compilación en Release, 29 de 29 pruebas del CLI en contenedor .NET 10, API en Compose con /health Healthy e informe del CLI aceptado. El CLI no se probó directamente en Windows: el Control de aplicaciones del equipo bloquea los binarios compilados |
+| Versión o etiqueta | v0.2.0 (pendiente) |
