@@ -22,7 +22,7 @@ Se completa al cerrar cada fase. Solo entran RFC en estado Implementado o Cerrad
 
 | Línea base | RFC incluidos |
 |---|---|
-| BL-1 | RFC-001, RFC-002 (y los de B y C que estén aprobados) |
+| BL-1 | RFC-001, RFC-002, RFC-003, RFC-004 |
 | BL-2 | |
 | BL-3 | |
 
