@@ -3,12 +3,13 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- URL base de la API. Vacío: el mismo host de la página en el puerto 5080. -->
+    <meta name="envdoctor-api" content="">
     <title>EnvDoctor</title>
     <link rel="stylesheet" href="styles.css">
+    <script type="module" src="dist/main.js"></script>
 </head>
 <body>
-    <!-- Maqueta de la Fase 1 (RFC-004): datos de ejemplo del contrato 0.1, sin JavaScript.
-         En el RFC-007 el contenido del informe se generará desde TypeScript con textContent. -->
     <header class="topbar">
         <div class="brand">
             <span class="brand-mark" aria-hidden="true">+</span>
@@ -18,168 +19,93 @@
             </div>
         </div>
         <nav aria-label="Secciones">
+            <a href="#historial">Historial</a>
             <a href="#informe">Informe</a>
             <a href="#asistente">Asistente</a>
-            <a href="#historial">Historial</a>
         </nav>
     </header>
 
-    <p class="mock-banner" role="note">Maqueta: los datos son de ejemplo y los botones aún no funcionan.</p>
+    <noscript>
+        <p class="alert alert-error noscript">EnvDoctor necesita JavaScript para cargar los informes desde la API.</p>
+    </noscript>
 
     <main class="layout">
-        <div class="main-column">
-            <section class="card" aria-labelledby="analisis-titulo">
-                <h2 id="analisis-titulo">Analizar un proyecto</h2>
-                <form class="scan-form" onsubmit="return false;">
-                    <label for="carpeta">Carpeta del proyecto</label>
-                    <div class="scan-row">
-                        <input id="carpeta" type="text" value="C:\proyectos\mi-proyecto" readonly>
-                        <button type="button" class="btn btn-primary" disabled>Analizar</button>
-                        <button type="button" class="btn btn-secondary" disabled>Cancelar</button>
-                    </div>
-                    <p class="hint">EnvDoctor solo lee archivos de configuración de esta carpeta. No ejecuta el código ni los scripts del proyecto.</p>
-                </form>
+        <aside class="history-column">
+            <section id="historial" class="card" aria-labelledby="historial-titulo">
+                <div class="card-head">
+                    <h2 id="historial-titulo">Historial</h2>
+                    <button id="history-refresh" type="button" class="btn btn-secondary btn-small">Actualizar</button>
+                </div>
+                <label for="history-filter">Proyecto</label>
+                <select id="history-filter">
+                    <option value="">Todos los proyectos</option>
+                </select>
+                <p id="history-status" class="meta" role="status"></p>
+                <ul id="history-list" class="history"></ul>
+                <button id="history-more" type="button" class="btn btn-secondary btn-block" hidden>Cargar más</button>
             </section>
+        </aside>
 
-            <section id="informe" class="card" aria-labelledby="informe-titulo">
-                <div class="report-head">
-                    <div>
-                        <h2 id="informe-titulo">Informe de <span class="mono">mi-proyecto</span></h2>
-                        <p class="meta">
-                            Analizado el <time datetime="2026-11-27T22:00:00+00:00">27/11/2026, 22:00 UTC</time>
-                            · Contrato <span class="mono">0.1</span>
-                        </p>
-                    </div>
-                    <ul class="summary" aria-label="Resumen por gravedad">
-                        <li class="pill pill-error"><span aria-hidden="true">✖</span> 1 error</li>
-                        <li class="pill pill-warning"><span aria-hidden="true">▲</span> 1 advertencia</li>
-                        <li class="pill pill-info"><span aria-hidden="true">i</span> 1 información</li>
-                    </ul>
-                </div>
-
-                <h3>Hallazgos</h3>
-
-                <section class="severity-group" aria-labelledby="grupo-error">
-                    <h4 id="grupo-error" class="group-title sev-error">
-                        <span class="sev-icon" aria-hidden="true">✖</span> Errores <span class="count">(1)</span>
-                    </h4>
-                    <article class="finding sev-error">
-                        <header class="finding-head">
-                            <span class="sev-label">Error</span>
-                            <span class="tag mono">EJEMPLO-ERROR</span>
-                            <span class="tag">versiones</span>
-                        </header>
-                        <p class="finding-message">El SDK de .NET indicado en global.json no está instalado.</p>
-                        <p class="finding-file">Archivo: <span class="mono">global.json</span></p>
-                        <div class="finding-fix">
-                            <strong>Cómo resolverlo:</strong>
-                            <span>Instala la versión del SDK indicada o ajusta global.json.</span>
-                        </div>
-                    </article>
-                </section>
-
-                <section class="severity-group" aria-labelledby="grupo-warning">
-                    <h4 id="grupo-warning" class="group-title sev-warning">
-                        <span class="sev-icon" aria-hidden="true">▲</span> Advertencias <span class="count">(1)</span>
-                    </h4>
-                    <article class="finding sev-warning">
-                        <header class="finding-head">
-                            <span class="sev-label">Advertencia</span>
-                            <span class="tag mono">SCAN001</span>
-                            <span class="tag">escaneo</span>
-                        </header>
-                        <p class="finding-message">No se encontraron archivos de configuración compatibles.</p>
-                        <p class="finding-file muted">Sin archivo asociado</p>
-                        <div class="finding-fix">
-                            <strong>Cómo resolverlo:</strong>
-                            <span>Verifica que elegiste la carpeta raíz del proyecto.</span>
-                        </div>
-                    </article>
-                </section>
-
-                <section class="severity-group" aria-labelledby="grupo-info">
-                    <h4 id="grupo-info" class="group-title sev-info">
-                        <span class="sev-icon" aria-hidden="true">i</span> Información <span class="count">(1)</span>
-                    </h4>
-                    <article class="finding sev-info">
-                        <header class="finding-head">
-                            <span class="sev-label">Información</span>
-                            <span class="tag mono">EJEMPLO-INFO</span>
-                            <span class="tag">dependencias</span>
-                        </header>
-                        <p class="finding-message">El proyecto Node.js no tiene archivo de bloqueo de dependencias.</p>
-                        <p class="finding-file">Archivo: <span class="mono">web/package.json</span></p>
-                    </article>
-                </section>
-
-                <h3>Archivos detectados</h3>
-                <div class="table-wrap">
-                    <table class="files">
-                        <thead>
-                            <tr><th scope="col">Ruta</th><th scope="col">Tipo</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr><td class="mono">src/App.csproj</td><td>dotnet-project</td></tr>
-                            <tr><td class="mono">global.json</td><td>dotnet-sdk</td></tr>
-                            <tr><td class="mono">web/package.json</td><td>node</td></tr>
-                            <tr><td class="mono">docker-compose.yml</td><td>compose</td></tr>
-                        </tbody>
-                    </table>
-                </div>
+        <div class="main-column">
+            <section id="informe" class="card" aria-labelledby="informe-titulo" aria-live="polite">
+                <h2 id="informe-titulo">Informe</h2>
+                <p class="empty">Cargando…</p>
             </section>
         </div>
 
         <aside class="side-column">
             <section class="card consent" aria-labelledby="consentimiento-titulo">
-                <h2 id="consentimiento-titulo">Antes de usar el asistente</h2>
-                <p>Para explicar el informe, EnvDoctor enviará estos datos a un proveedor externo de IA:</p>
-                <ul class="consent-list">
-                    <li>Los hallazgos del informe (código, gravedad, mensaje y recomendación).</li>
-                    <li>Las rutas relativas de los archivos detectados.</li>
-                </ul>
-                <p>No se envían archivos <span class="mono">.env</span>, claves, certificados ni el contenido de tu código. Los posibles secretos se enmascaran.</p>
+                <h2 id="consentimiento-titulo">Consentimiento para la IA</h2>
+                <p id="consent-status" role="status"></p>
+                <p id="consent-error" class="alert alert-error" role="alert" hidden></p>
                 <div class="actions">
-                    <button type="button" class="btn btn-primary" disabled>Acepto y continuar</button>
-                    <button type="button" class="btn btn-secondary" disabled>Cancelar</button>
+                    <button id="consent-open" type="button" class="btn btn-primary" hidden>Revisar y aceptar…</button>
+                    <button id="consent-revoke" type="button" class="btn btn-secondary" hidden>Revocar consentimiento</button>
                 </div>
             </section>
 
             <section id="asistente" class="card" aria-labelledby="asistente-titulo">
                 <h2 id="asistente-titulo">Asistente</h2>
-                <ol class="chat" aria-live="polite">
-                    <li class="msg msg-user">¿Por qué no compila mi proyecto?</li>
-                    <li class="msg msg-ai">
-                        <p>El error principal es que falta el SDK de .NET que pide <span class="mono">global.json</span>. Instálalo o ajusta la versión indicada.</p>
-                        <p class="cite">Basado en: <span class="mono">EJEMPLO-ERROR</span> · <span class="mono">global.json</span></p>
-                    </li>
-                </ol>
-                <form class="chat-form" onsubmit="return false;">
-                    <label for="pregunta" class="visually-hidden">Pregunta para el asistente</label>
-                    <input id="pregunta" type="text" placeholder="Escribe una pregunta sobre el informe" disabled>
-                    <button type="button" class="btn btn-primary" disabled>Enviar</button>
+                <ol id="chat-messages" class="chat" aria-live="polite"></ol>
+                <form id="chat-form" class="chat-form">
+                    <label for="chat-question" class="visually-hidden">Pregunta para el asistente</label>
+                    <textarea id="chat-question" rows="3" placeholder="Escribe una pregunta sobre el informe (3 a 1000 caracteres)"></textarea>
+                    <div class="chat-foot">
+                        <span id="chat-counter" class="meta" aria-live="off">0 / 1000</span>
+                        <button id="chat-send" type="submit" class="btn btn-primary">Enviar</button>
+                    </div>
+                    <p id="chat-notice" class="hint" role="status"></p>
                 </form>
-            </section>
-
-            <section id="historial" class="card" aria-labelledby="historial-titulo">
-                <h2 id="historial-titulo">Historial</h2>
-                <ul class="history">
-                    <li class="history-item is-current">
-                        <span class="mono">mi-proyecto</span>
-                        <span class="meta">27/11/2026, 22:00</span>
-                        <span class="history-counts">1 error · 1 adv. · 1 info</span>
-                    </li>
-                    <li class="history-item">
-                        <span class="mono">mi-proyecto</span>
-                        <span class="meta">26/11/2026, 18:15</span>
-                        <span class="history-counts">2 errores · 0 adv. · 1 info</span>
-                    </li>
-                </ul>
             </section>
         </aside>
     </main>
 
+    <dialog id="consent-dialog" class="dialog" aria-labelledby="consent-dialog-title">
+        <h2 id="consent-dialog-title">Antes de usar el asistente de IA</h2>
+        <p>Para responder tus preguntas, EnvDoctor enviará a la API de <strong>Gemini</strong> (Google) los siguientes datos de este proyecto:</p>
+        <ul class="consent-list">
+            <li>Los hallazgos del informe (código, gravedad, categoría, mensaje, archivo y recomendación), con los posibles secretos enmascarados.</li>
+            <li>La lista de archivos de configuración detectados (ruta y tipo).</li>
+            <li>Las preguntas que escribas en el chat, también enmascaradas.</li>
+        </ul>
+        <p><strong>No se envía</strong> el contenido de tus archivos ni el detalle de los archivos sensibles (<span class="mono">.env</span>, claves, certificados).</p>
+        <div class="warning-box" role="note">
+            <p><strong>Aviso importante:</strong> EnvDoctor usa el <strong>nivel gratuito</strong> de la API de Gemini. En ese nivel, <strong>revisores humanos de Google pueden leer lo que se envía y lo que se responde</strong>, y Google puede usarlo para mejorar sus productos.</p>
+            <p><strong>No envíes datos sensibles, confidenciales ni personales.</strong> El enmascarado de secretos no garantiza detectarlos todos.</p>
+        </div>
+        <p class="hint">El consentimiento vale solo para este proyecto y este proveedor. Puedes revocarlo cuando quieras.</p>
+        <label class="check">
+            <input id="consent-check" type="checkbox">
+            <span>Leí el aviso y entiendo que revisores humanos pueden leer lo que se envía y se responde.</span>
+        </label>
+        <div class="actions">
+            <button id="consent-accept" type="button" class="btn btn-primary" disabled>Acepto y continuar</button>
+            <button id="consent-cancel" type="button" class="btn btn-secondary">Cancelar</button>
+        </div>
+    </dialog>
+
     <footer class="footer">
-        <p>EnvDoctor · Proyecto final de Software Configuration Management I</p>
+        <p>EnvDoctor · API: <span id="api-url" class="mono"></span></p>
     </footer>
 </body>
 </html>
