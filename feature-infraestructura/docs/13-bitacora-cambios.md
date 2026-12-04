@@ -27,6 +27,16 @@
 
 <!-- Fase 2 -->
 
+### Agregado
+
+- 2026-12-03: comprobaciones de versiones, dependencias, Docker y puertos; Dockerfile de la API y servicio `api` en el Compose (RFC-005).
+- 2026-12-03: asistente con IA (Gemini, nivel gratuito), enmascarado de secretos y consentimiento por proyecto en la API (RFC-006).
+- 2026-12-04: web conectada a la API con informe, historial, consentimiento y chat (RFC-007).
+
+### Cambiado
+
+- 2026-12-04: la bitácora y docs/baselines.md registran el contenido de BL-2 (RFC-005).
+
 ## [v1.0.0]
 
 <!-- Fase 3 -->

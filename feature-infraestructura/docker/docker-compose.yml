@@ -19,7 +19,18 @@ services:
     ports:
       - "127.0.0.1:8080:80"
 
-  # api: se agrega cuando exista el proyecto de B y su Dockerfile.
+  api:
+    build: ../../feature-backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__Default: Host=db;Port=5432;Database=envdoctor;Username=envdoctor
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD}
+      Database__MigrateOnStartup: "true"
+      AI_API_KEY: ${AI_API_KEY:-}
+    ports:
+      - "127.0.0.1:5080:8080"
 
 volumes:
   db-data:

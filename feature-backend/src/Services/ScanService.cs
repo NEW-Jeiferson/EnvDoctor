@@ -1,6 +1,7 @@
 using EnvDoctor.Api.Contracts;
 using EnvDoctor.Api.Data;
 using EnvDoctor.Api.Data.Entities;
+using EnvDoctor.Api.Security;
 using Microsoft.EntityFrameworkCore;
 
 namespace EnvDoctor.Api.Services;
@@ -33,10 +34,14 @@ public class ScanService(AppDbContext db, ProjectService projects, TimeProvider 
                     Id = Guid.NewGuid(),
                     RuleId = f.Id!,
                     Severity = f.Severity!,
-                    Category = f.Category!,
-                    Message = f.Message!,
+                    // Los secretos se enmascaran antes de guardar: el valor original nunca llega a la base.
+                    // [OCULTO] puede alargar un texto corto, así que se recorta al máximo de la columna.
+                    Category = Fit(SecretMasker.MaskText(f.Category!), FindingRecord.CategoryMaxLength),
+                    Message = Fit(SecretMasker.MaskText(f.Message!), FindingRecord.MessageMaxLength),
                     File = f.File,
-                    Recommendation = f.Recommendation
+                    Recommendation = SecretMasker.MaskOrNull(f.Recommendation) is { } r
+                        ? Fit(r, FindingRecord.RecommendationMaxLength)
+                        : null
                 })
                 .ToList()
         };
@@ -106,6 +111,9 @@ public class ScanService(AppDbContext db, ProjectService projects, TimeProvider 
                 .Select(f => new FindingView(f.RuleId, f.Severity, f.Category, f.Message, f.File, f.Recommendation))
                 .ToList());
     }
+
+    private static string Fit(string text, int maxLength) =>
+        text.Length <= maxLength ? text : text[..maxLength];
 
     private static int SeverityOrder(string severity) => severity switch
     {
