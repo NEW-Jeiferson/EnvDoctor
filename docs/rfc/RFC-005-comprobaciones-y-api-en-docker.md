@@ -86,5 +86,5 @@ Revertir el pull request con un nuevo pull request (git revert). El Compose vuel
 | Campo | Valor |
 |---|---|
 | Fecha de implementación | 2026-12-03 |
-| Resultado | Unido a develop con el pull request #14. Antes del pull request: compilación en Release, 29 de 29 pruebas del CLI en contenedor .NET 10, API en Compose con /health Healthy e informe del CLI aceptado. El CLI no se probó directamente en Windows: el Control de aplicaciones del equipo bloquea los binarios compilados. El 2026-12-04, en un pull request aparte, se actualizaron la bitácora y docs/baselines.md para BL-2 |
-| Versión o etiqueta | v0.2.0 (pendiente) |
+| Resultado | Unido a develop con el pull request #14. Antes del pull request: compilación en Release, 29 de 29 pruebas del CLI en contenedor .NET 10, API en Compose con /health Healthy e informe del CLI aceptado. El CLI no se probó directamente en Windows: el Control de aplicaciones del equipo bloquea los binarios compilados. El 2026-12-04, en un pull request aparte, se actualizaron la bitácora y docs/baselines.md para BL-2. Tras unir BL-2 (pull request #20, con squash), en otro pull request se reconectó main con develop y se marcó BL-2 como Aprobada |
+| Versión o etiqueta | Incluido en BL-2 (v0.2.0) |

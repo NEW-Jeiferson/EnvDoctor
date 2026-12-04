@@ -36,6 +36,7 @@
 ### Cambiado
 
 - 2026-12-04: la bitácora y docs/baselines.md registran el contenido de BL-2 (RFC-005).
+- 2026-12-04: BL-2 aprobada (v0.2.0); se reconectó main con develop porque el pull request #20 se unió con squash (RFC-005).
 
 ## [v1.0.0]
 
