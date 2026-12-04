@@ -1,3 +1,4 @@
+using EnvDoctor.Api.Ai;
 using EnvDoctor.Api.Contracts;
 using EnvDoctor.Api.Data;
 using EnvDoctor.Api.Health;
@@ -18,6 +19,12 @@ builder.Services.AddDbContext<AppDbContext>(o =>
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<ProjectService>();
 builder.Services.AddScoped<ScanService>();
+builder.Services.AddScoped<ConsentService>();
+builder.Services.AddScoped<AssistantService>();
+
+// IA (Fase 2, RFC-006): proveedor y modelo en "Ai"; la clave solo por AI_API_KEY o user-secrets.
+builder.Services.Configure<AiOptions>(builder.Configuration.GetSection(AiOptions.SectionName));
+builder.Services.AddSingleton<IAiClient, AiClient>();
 
 builder.Services.AddControllers();
 builder.Services.AddProblemDetails();
@@ -27,7 +34,7 @@ builder.Services.AddHealthChecks().AddCheck<DatabaseHealthCheck>("database");
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
 builder.Services.AddCors(o => o.AddPolicy(WebCorsPolicy, policy => policy
     .WithOrigins(allowedOrigins)
-    .WithMethods("GET", "POST")
+    .WithMethods("GET", "POST", "PUT", "DELETE")
     .WithHeaders("Content-Type")));
 
 var app = builder.Build();
@@ -51,3 +58,6 @@ app.MapControllers();
 app.MapHealthChecks("/health");
 
 app.Run();
+
+/// <summary>Visible para las pruebas de integración (WebApplicationFactory).</summary>
+public partial class Program;
