@@ -66,6 +66,7 @@ export class ScanHistory {
             await this.reloadScans();
         } catch (error) {
             this.items = [];
+            this.total = 0;
             this.renderList();
             this.setStatus(describeError(error, this.api.baseUrl), true);
         }
@@ -74,6 +75,7 @@ export class ScanHistory {
     private async reloadScans(): Promise<void> {
         this.page = 1;
         this.items = [];
+        this.total = 0;
         this.setStatus("Cargando el historial…");
         try {
             const result = await this.api.listScans({ project: this.els.filter.value || undefined, page: 1, pageSize: PAGE_SIZE });

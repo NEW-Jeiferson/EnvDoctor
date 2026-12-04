@@ -11,7 +11,7 @@
 | Prioridad | Alta |
 | Estado | En revisión |
 | Fase | 2 |
-| Rama y pull request | feature/frontend hacia develop, pull request pendiente |
+| Rama y pull request | feature/frontend hacia develop, [pull request #17](https://github.com/NEW-Jeiferson/EnvDoctor/pull/17) |
 
 ## 2. Descripción del cambio
 
@@ -101,6 +101,26 @@ No se modifican `EnvDoctor.sln`, `.github/`, el `docker-compose.yml` ni las carp
 - `git status` solo muestra `feature-frontend/` y este RFC; no hay `dist/`, `node_modules/` ni claves.
 
 En el pull request se anota qué se probó realmente y qué no.
+
+### Resultados de las pruebas
+
+| Prueba | Resultado | Quién | Commit |
+|---|---|---|---|
+| `tsc --noEmit` en modo `strict` (como el CI) | Sin errores | Ronald (C) | a2271ff y la corrección |
+| Sin `innerHTML` ni `localStorage` en `feature-frontend/src` | Correcto | Ronald (C) | a2271ff |
+| `docker compose up --build` construye la web y la API | Correcto | Jeiferson (A) | a2271ff |
+| Historial, filtro por proyecto e informe con un informe real del CLI | Correcto | Jeiferson (A) | a2271ff |
+| El consentimiento muestra el aviso de Gemini | Correcto | Jeiferson (A) | a2271ff |
+| Chat con respuesta real de Gemini y citas (NET001 y DOCK001) | Correcto | Jeiferson (A) | a2271ff |
+| Sin `AI_API_KEY`: mensaje de 503 | Correcto | Jeiferson (A) | a2271ff |
+| API detenida: mensaje de conexión | Correcto | Jeiferson (A) | a2271ff |
+
+Observaciones de la revisión de Jeiferson (A), corregidas en este mismo pull request:
+
+1. En "Archivos detectados" la columna Tipo se cortaba con rutas largas. Ahora la ruta se parte en varias líneas y el tipo no se corta.
+2. Con la API detenida, al pulsar "Actualizar" quedaba visible "Cargar más" porque `ScanHistory` vaciaba la lista pero no ponía el total en 0. Ahora el total se reinicia al recargar y al fallar.
+
+Estas dos correcciones están pendientes de volver a probar en Docker.
 
 ## 9. Plan de reversión
 

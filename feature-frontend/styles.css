@@ -300,6 +300,9 @@ select:focus-visible, textarea:focus-visible, .btn:focus-visible, .history-item:
 .files { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
 .files th, .files td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); }
 .files th { color: var(--muted); font-weight: 600; }
+/* Las rutas largas se parten en varias líneas; el tipo nunca se corta. */
+.files td:first-child { overflow-wrap: anywhere; word-break: break-word; }
+.files th:last-child, .files td:last-child { width: 1%; white-space: nowrap; }
 
 /* Consentimiento */
 
