@@ -9,7 +9,7 @@
 | Fecha | 2026-12-03 |
 | Tipo | Normal |
 | Prioridad | Alta |
-| Estado | En revisión |
+| Estado | Implementado |
 | Fase | 2 |
 | Rama y pull request | feature/frontend hacia develop, [pull request #17](https://github.com/NEW-Jeiferson/EnvDoctor/pull/17) |
 
@@ -120,7 +120,7 @@ Observaciones de la revisión de Jeiferson (A), corregidas en este mismo pull re
 1. En "Archivos detectados" la columna Tipo se cortaba con rutas largas. Ahora la ruta se parte en varias líneas y el tipo no se corta.
 2. Con la API detenida, al pulsar "Actualizar" quedaba visible "Cargar más" porque `ScanHistory` vaciaba la lista pero no ponía el total en 0. Ahora el total se reinicia al recargar y al fallar.
 
-Estas dos correcciones están pendientes de volver a probar en Docker.
+Estas dos correcciones (commit 8d86034) se verificaron en el navegador con una API simulada, no en Docker.
 
 ## 9. Plan de reversión
 
@@ -130,14 +130,14 @@ Revertir el pull request con un nuevo pull request (git revert). La web vuelve a
 
 | Integrante | Rol | Decisión | Fecha | Comentarios |
 |---|---|---|---|---|
-| | A | | | |
-| | B | | | |
+| Jeiferson | A | Aprobado | 2026-12-04 | Aprobó el pull request #17 sobre el commit 8d86034, después de probar a2271ff y pedir las dos correcciones |
+| Luis Alejandro | B | | | |
 | Ronald | C | Solicitante | 2026-12-03 | |
 
 ## 11. Cierre
 
 | Campo | Valor |
 |---|---|
-| Fecha de implementación | |
-| Resultado | |
-| Versión o etiqueta | |
+| Fecha de implementación | 2026-12-04 |
+| Resultado | Unido a develop con el pull request #17 (commit 1339af1). CI (build-dotnet y build-frontend), validar-rfc y GitGuardian en verde. A probó a2271ff con Docker Compose, un informe real del CLI y su propia clave de Gemini: historial, filtro, informe, aviso de Gemini en el consentimiento, respuesta real con citas NET001 y DOCK001, 503 sin clave y mensaje de conexión con la API detenida. Las dos correcciones de la revisión (columna Tipo y botón "Cargar más") se verificaron en el navegador con una API simulada, no en Docker |
+| Versión o etiqueta | v0.2.0 (pendiente) |
