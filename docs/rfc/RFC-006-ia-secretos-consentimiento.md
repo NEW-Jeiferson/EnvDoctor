@@ -9,9 +9,9 @@
 | Fecha | 2026-12-02 |
 | Tipo | Normal |
 | Prioridad | Alta |
-| Estado | En revisión |
+| Estado | Implementado |
 | Fase | 2 |
-| Rama y pull request | feature/backend hacia develop |
+| Rama y pull request | feature/backend hacia develop, [pull request #13](https://github.com/NEW-Jeiferson/EnvDoctor/pull/13) |
 
 ## 2. Descripción del cambio
 
@@ -98,14 +98,14 @@ Revertir el pull request con un nuevo pull request (git revert). Si la migració
 
 | Integrante | Rol | Decisión | Fecha | Comentarios |
 |---|---|---|---|---|
-| | A | | | |
-| | B | | | |
+| Jeiferson | A | Aprobado | 2026-12-03 | Aprobó el pull request #13 y verificó la prueba real |
+| Luis Alejandro | B | Solicitante | 2026-12-02 | |
 | | C | | | |
 
 ## 11. Cierre
 
 | Campo | Valor |
 |---|---|
-| Fecha de implementación | |
-| Resultado | |
+| Fecha de implementación | 2026-12-03 |
+| Resultado | Unido a develop con el pull request #13. CI (build-dotnet y build-frontend) y validar-rfc en verde; GitGuardian: dos falsos positivos (secretos falsos de las pruebas) marcados por A. Prueba real el 2026-12-03 con Docker Compose, PostgreSQL 18 y Gemini `gemini-3.5-flash-lite` (nivel gratuito): migraciones aplicadas, informe real del CLI guardado, asistente con 403 sin consentimiento, 200 con citas válidas y 403 al revocar; sin la clave ni la contraseña en logs ni evidencias. A probó 60bc69e el 2026-12-03 con PostgreSQL 18, un reporte real del CLI y su propia clave de Gemini: 403 sin consentimiento, respuesta con citas NET001 y DOCK001 (0 descartadas) y 403 al revocar. |
 | Versión o etiqueta | |
