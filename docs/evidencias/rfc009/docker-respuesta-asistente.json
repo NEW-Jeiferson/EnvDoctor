@@ -1,0 +1,18 @@
+{
+  "answer": "El proyecto tiene problemas de dependencias por versiones flotantes en los paquetes NuGet. Los hallazgos indican:\n\n- En RutaCompartida.Tests.csproj: 6 paquetes con versión flotante (id: DEP007)\n- En RutaCompartida.Maui.csproj: 5 paquetes con versión flotante (id: DEP007)\n- En RutaCompartida.Api.csproj: 7 paquetes con versión flotante (id: DEP007)\n\nPara resolverlos, usa una versión exacta de los paquetes en los archivos .csproj para garantizar compilación repetible.",
+  "citations": [
+    {
+      "findingId": "DEP007",
+      "file": "RutaCompartida.Tests/RutaCompartida.Tests.csproj"
+    },
+    {
+      "findingId": "DEP007",
+      "file": "RutaCompartida.Maui/RutaCompartida.Maui.csproj"
+    },
+    {
+      "findingId": "DEP007",
+      "file": "RutaCompartida.Api/RutaCompartida.Api.csproj"
+    }
+  ],
+  "discardedCitations": 0
+}

@@ -1,8 +1,8 @@
 # Seguridad y privacidad
 
 **Responsable:** A y B  
-**Versión:** 0.2 (parte de B; A completa lo del escáner)  
-**Fecha:** 2026-12-02
+**Versión:** 0.3 (parte de B; A completa lo del escáner)  
+**Fecha:** 2026-12-07
 
 ## Datos que se inspeccionan
 
@@ -10,7 +10,7 @@
 |---|---|---|
 | CLI (A) | Nombres y rutas relativas de archivos de configuración dentro de la carpeta elegida (sin salir de ella) | Nada: genera el informe JSON |
 | API (B) | El informe del contrato 0.1: nombre de la carpeta, rutas relativas, tipos de archivo y hallazgos | Proyectos, escaneos, archivos detectados y hallazgos **ya enmascarados** en PostgreSQL |
-| IA (B, con consentimiento) | Solo los hallazgos enmascarados de un escaneo, la lista de archivos detectados y la pregunta enmascarada | Nada en la API: la respuesta se devuelve, no se guarda |
+| IA local: Ollama en el mismo equipo (B, con consentimiento) | Solo los hallazgos enmascarados de un escaneo, la lista de archivos detectados y la pregunta enmascarada. Se envían a Ollama en `localhost` o en el servicio `ollama` del Compose; **no salen del equipo** | Nada en la API: la respuesta se devuelve, no se guarda. |
 
 La API trata el informe como dato no confiable: valida el contrato, limita longitudes y tamaño (1 MB) y rechaza rutas absolutas o con `..` (ver [04-api.md](04-api.md)).
 
@@ -59,22 +59,19 @@ Criterios:
 - Se pide **por proyecto y por proveedor**. Lo otorga la web (diálogo de consentimiento de C) con `PUT /api/projects/{id}/consent` y se revoca con `DELETE`.
 - Se guarda en la tabla `consents`: otorgado o revocado, proveedor, fecha de otorgamiento y fecha de revocación. Revocar no borra el registro.
 - Sin consentimiento vigente para el proveedor configurado (`Ai:Provider`), `POST /api/scans/{id}/assistant` responde **403** y no se hace ninguna llamada a la IA. Si cambia el proveedor, el consentimiento anterior deja de valer.
+- **Cambio de Gemini a Ollama (RFC-009):** los consentimientos dados para `gemini` en la Fase 2 se conservan en la tabla, pero no valen para `ollama`. La web vuelve a pedir el consentimiento.
 - La web debe explicar, antes de pedirlo, qué se envía (hallazgos enmascarados y lista de archivos) y qué no (contenido de archivos y detalle de los sensibles).
-- También debe avisar de las condiciones del proveedor (ver abajo) antes de que el usuario acepte.
+- El aviso de la Fase 2 sobre los revisores humanos de Gemini ya no aplica. El aviso nuevo (RFC-010, de C) dice que el análisis se hace en este equipo con un modelo local.
 
-### Proveedor: Gemini en su nivel gratuito
+### Proveedor: Ollama en el propio equipo (Fase 3)
 
-- El asistente usa la API de Gemini con el SDK oficial `Google.GenAI`, sin facturación activada (nivel gratuito).
-- **Privacidad:** según los términos de la API de Gemini (https://ai.google.dev/gemini-api/terms), en el servicio sin pago **revisores humanos pueden leer lo que se envía y lo que se responde**, Google usa ese contenido para mejorar sus productos, y pide no enviar datos sensibles, confidenciales ni personales.
-- Por eso: solo se envían hallazgos enmascarados, nunca el contenido de los archivos ni el detalle de los sensibles; el consentimiento lo advierte; y las pruebas se hacen solo con proyectos de ejemplo o con el propio EnvDoctor, sin datos privados.
-- **El enmascarado no garantiza detectar todos los secretos.** Un formato que no reconozca llegaría al proveedor.
-- **Límites de uso:** al superarlos, el proveedor responde 429 y la API devuelve 429 sin reintentar.
-
-### Clave del proveedor
-
-- Solo por la variable de entorno `AI_API_KEY`, o con user-secrets (`dotnet user-secrets set Ai:ApiKey …` en `feature-backend/src`) en desarrollo. Nunca en appsettings, en el Compose ni en el repositorio.
-- Sin clave, el asistente responde **503** y el resto de la API funciona igual.
-- En Docker, el servicio `api` del Compose (RFC-005) recibe `AI_API_KEY` desde el entorno del equipo (`AI_API_KEY: ${AI_API_KEY:-}`), igual que `POSTGRES_PASSWORD`; la clave no se escribe en el archivo.
+- El asistente usa **Ollama** con el modelo `qwen3:4b`, por HTTP a `POST {Ai:BaseUrl}/api/chat`, sin streaming y con salida JSON según un esquema (`answer` y `citations`).
+- En desarrollo, Ollama corre en `http://localhost:11434`. En Docker es el servicio `ollama` del Compose (RFC-008, de A) y la API lo llama en `http://ollama:11434`.
+- **Ningún dato sale del equipo** y no hay términos de un proveedor externo. Igual se mantienen el enmascarado, la exclusión de archivos sensibles y el consentimiento: el modelo no necesita esos datos, y la misma API podría apuntar a otro servidor si se cambia `Ai:BaseUrl`.
+- **El enmascarado no garantiza detectar todos los secretos.** Un formato que no reconozca llegaría al modelo, aunque sin salir del equipo.
+- **Sin clave:** ya no existen `AI_API_KEY` ni `Ai:ApiKey`, y no hay ninguna clave de IA en appsettings, launchSettings, user-secrets ni el Compose. Si el proveedor no es `ollama` o falta `Ai:BaseUrl`, el asistente responde **503** y el resto de la API funciona igual.
+- **Errores:** si Ollama está apagado, no tiene el modelo, corta la respuesta o tarda más de `Ai:TimeoutSeconds` (300 s), la API responde **502** sin reintentar. Sin cuotas, el 429 ya no se espera.
+- **Registros:** ante un fallo solo se registra el tipo de error y el código HTTP; nunca la pregunta, los hallazgos ni la respuesta.
 
 ### Respuestas de la IA
 
@@ -89,7 +86,7 @@ Criterios:
 | Un secreto con un formato que no se reconoce llega a la base o a la IA | Alto | Patrones amplios, exclusión de archivos sensibles, consentimiento previo y revisión de los patrones en cada fase |
 | Inyección de instrucciones en el texto de un hallazgo | Medio | Separación entre datos e instrucciones en el prompt, salida estructurada y validación de citas |
 | La API queda expuesta en la red sin autenticación | Medio | Publicarla solo en 127.0.0.1; la autenticación queda fuera del alcance del curso |
-| Filtración de la clave de IA o de la contraseña de PostgreSQL | Alto | Solo por variables de entorno o user-secrets; no se registran; GitGuardian en los pull requests |
-| El proveedor guarda los datos enviados y, en el nivel gratuito de Gemini, revisores humanos pueden leerlos | Medio | Solo se envían datos enmascarados, con consentimiento explícito (que lo advierte) y por proyecto; pruebas solo con proyectos sin datos privados |
-| Se superan los límites del nivel gratuito | Bajo | 429 con mensaje claro; sin reintentos automáticos |
+| Filtración de la contraseña de PostgreSQL | Alto | Solo por la variable de entorno `POSTGRES_PASSWORD`; no se registra; GitGuardian en los pull requests. Desde la Fase 3 ya no hay clave de IA |
+| `Ai:BaseUrl` apunta a un servidor fuera del equipo | Medio | Por defecto `localhost` u `ollama` (red interna del Compose); se documenta que cambiarlo saca los datos del equipo; se mantienen el enmascarado y el consentimiento |
+| El modelo local responde lento o no devuelve JSON válido | Medio | Tiempo de espera de 300 s; esquema JSON en `format`; si no es JSON, se muestra el texto sin citas |
 | Falsos positivos del enmascarado | Bajo | Se acepta: el hallazgo sigue siendo comprensible |

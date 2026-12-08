@@ -1,0 +1,242 @@
+build-dotnet	UNKNOWN STEP	﻿2026-12-08T03:28:35.3954498Z Current runner version: '2.338.2'
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:35.3980392Z ##[group]Runner Image Provisioner
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:35.3981264Z Hosted Compute Agent
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:35.3981847Z Version: 20261111.635
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:35.3982573Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:35.3983621Z Build Date: 2026-11-11T01:49:01Z
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:35.3984292Z Worker ID: {590d4b61-1ba4-49a7-bc7e-f059b591590c}
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:35.3985069Z Region: eastus
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:35.3985605Z Cloud: Azure
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:35.3986235Z ##[endgroup]
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:35.3988167Z ##[group]Operating System
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:35.3988897Z Ubuntu
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:35.3989411Z 26.04.1
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:35.3989903Z LTS
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:35.3990518Z ##[endgroup]
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:35.3991065Z ##[group]Runner Image
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:35.3991694Z Image: ubuntu-26.04
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:35.3992278Z Version: 20261129.15.1
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:35.3993972Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:35.3995528Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:35.3996579Z ##[endgroup]
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:35.3997666Z ##[group]GITHUB_TOKEN Permissions
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:35.3999934Z Contents: read
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:35.4000542Z Metadata: read
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:35.4001342Z ##[endgroup]
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:35.4003934Z Secret source: Actions
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:35.4004978Z Cache mode: write
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:35.4006099Z Prepare workflow directory
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:35.4347059Z Prepare all required actions
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:35.4418821Z Getting action download info
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:35.6278921Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:35.7745551Z Download action repository 'actions/setup-dotnet@v6' (SHA:0f4a354dd5547a28c70b7853dbd95d5b67886e73)
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.0481444Z Complete job name: build-dotnet
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.1500097Z ##[group]Run actions/checkout@v7
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.1501034Z with:
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.1501492Z   repository: NEW-Jeiferson/EnvDoctor
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.1505324Z   token: ***
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.1505766Z   ssh-strict: true
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.1506214Z   ssh-user: git
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.1506663Z   persist-credentials: true
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.1507155Z   clean: true
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.1507606Z   sparse-checkout-cone-mode: true
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.1508133Z   fetch-depth: 1
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.1508567Z   fetch-tags: false
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.1509009Z   show-progress: true
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.1509455Z   lfs: false
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.1509867Z   submodules: false
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.1510316Z   set-safe-directory: true
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.1510821Z   allow-unsafe-pr-checkout: false
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.1511596Z ##[endgroup]
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.6891094Z Syncing repository: NEW-Jeiferson/EnvDoctor
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.6893515Z ##[group]Getting Git version info
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.6894503Z Working directory is '/home/runner/work/EnvDoctor/EnvDoctor'
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.6895746Z [command]/usr/bin/git version
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.7222072Z git version 2.56.1
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.7246787Z ##[endgroup]
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.7258069Z Temporarily overriding HOME='/home/runner/work/_temp/cad69692-06a2-40d4-9bc1-7971c86a53d5' before making global git config changes
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.7261071Z Adding repository directory to the temporary git global config as a safe directory
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.7264178Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/EnvDoctor/EnvDoctor
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.7323460Z Deleting the contents of '/home/runner/work/EnvDoctor/EnvDoctor'
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.7327715Z ##[group]Determining repository object format
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.7329904Z ##[endgroup]
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.7331337Z ##[group]Initializing the repository
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.7334619Z [command]/usr/bin/git init /home/runner/work/EnvDoctor/EnvDoctor
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.7428418Z hint: Using 'master' as the name for the initial branch. This default branch name
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.7431534Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.7434110Z hint: to use in all of your new repositories, which will suppress this warning,
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.7435984Z hint: call:
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.7437112Z hint:
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.7438490Z hint: 	git config --global init.defaultBranch <name>
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.7439797Z hint:
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.7440759Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.7442471Z hint: 'development'. The just-created branch can be renamed via this command:
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.7444263Z hint:
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.7444883Z hint: 	git branch -m <name>
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.7445631Z hint:
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.7446771Z hint: Disable this message with "git config set advice.defaultBranchName false"
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.7670474Z Initialized empty Git repository in /home/runner/work/EnvDoctor/EnvDoctor/.git/
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.7684009Z [command]/usr/bin/git remote add origin https://github.com/NEW-Jeiferson/EnvDoctor
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.7774930Z ##[endgroup]
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.7776757Z ##[group]Disabling automatic garbage collection
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.7778452Z [command]/usr/bin/git config --local gc.auto 0
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.7791883Z ##[endgroup]
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.7794329Z ##[group]Setting up auth
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.7795658Z Removing SSH command configuration
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.7798685Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.7838792Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.8724514Z Removing HTTP extra header
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.8730427Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.8766715Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.9034486Z Removing includeIf entries pointing to credentials config files
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.9039975Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.9075150Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.9350522Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-df9ebc6b-d756-4f8d-bdbf-67fbba2de028.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.9389327Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/EnvDoctor/EnvDoctor/.git.path /home/runner/work/_temp/git-credentials-df9ebc6b-d756-4f8d-bdbf-67fbba2de028.config
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.9421596Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/EnvDoctor/EnvDoctor/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-df9ebc6b-d756-4f8d-bdbf-67fbba2de028.config
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.9550197Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-df9ebc6b-d756-4f8d-bdbf-67fbba2de028.config
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.9582186Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-df9ebc6b-d756-4f8d-bdbf-67fbba2de028.config
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.9612127Z ##[endgroup]
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.9613516Z ##[group]Fetching the repository
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:36.9621035Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +3db6b413df606463819afb446ce60be537f92a72:refs/remotes/pull/23/merge
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.2259391Z From https://github.com/NEW-Jeiferson/EnvDoctor
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.2261348Z  * [new ref]         3db6b413df606463819afb446ce60be537f92a72 -> pull/23/merge
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.2266863Z ##[endgroup]
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.2268224Z ##[group]Determining the checkout info
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.2269966Z ##[endgroup]
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.2271479Z [command]/usr/bin/git sparse-checkout disable
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.2569163Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.2602023Z ##[group]Checking out the ref
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.2606287Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/23/merge
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.2730714Z Note: switching to 'refs/remotes/pull/23/merge'.
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.2732215Z 
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.2733655Z You are in 'detached HEAD' state. You can look around, make experimental
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.2736783Z changes and commit them, and you can discard any commits you make in this
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.2739353Z state without impacting any branches by switching back to a branch.
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.2740746Z 
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.2741582Z If you want to create a new branch to retain commits you create, you may
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.2744107Z do so (now or later) by using -c with the switch command. Example:
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.2745619Z 
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.2746034Z   git switch -c <new-branch-name>
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.2746979Z 
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.2747756Z Or undo this operation with:
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.2748980Z 
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.2749463Z   git switch -
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.2750118Z 
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.2751139Z Turn off this advice by setting config variable advice.detachedHead to false
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.2752536Z 
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.2754560Z HEAD is now at 3db6b41 Merge 4011f501f7529d28efa0aeb79746ed211d5957d7 into 1a2980943e4609b63d3e2dee2fcaf23934060dbd
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.2759351Z ##[endgroup]
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.2792255Z [command]/usr/bin/git log -1 --format=%H
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.2820156Z 3db6b413df606463819afb446ce60be537f92a72
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.3553552Z ##[group]Run actions/setup-dotnet@v6
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.3555013Z with:
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.3556105Z   dotnet-version: 10.0.x
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.3557414Z   skip-lts-prepass: false
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.3558679Z   cache: false
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.3559775Z ##[endgroup]
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.4902361Z [command]/home/runner/work/_actions/actions/setup-dotnet/v6/externals/install-dotnet.sh --skip-non-versioned-files --runtime dotnet --channel LTS
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.7204411Z dotnet-install: .NET Core Runtime with version '10.0.15' is already installed.
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:37.7232545Z [command]/home/runner/work/_actions/actions/setup-dotnet/v6/externals/install-dotnet.sh --skip-non-versioned-files --channel 10.0
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:38.1045180Z dotnet-install: .NET Core SDK with version '10.0.404' is already installed.
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:38.1253150Z ##[group]Run set -euo pipefail
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:38.1254343Z ^[[36;1mset -euo pipefail^[[0m
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:38.1255685Z ^[[36;1mmapfile -d '' projects < <(find . -name '*.csproj' -print0)^[[0m
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:38.1257160Z ^[[36;1mif [ ${#projects[@]} -eq 0 ]; then^[[0m
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:38.1258474Z ^[[36;1m  echo "::notice::Todavia no hay proyectos .NET"^[[0m
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:38.1259782Z ^[[36;1m  exit 0^[[0m
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:38.1260671Z ^[[36;1mfi^[[0m
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:38.1261574Z ^[[36;1mfor p in "${projects[@]}"; do^[[0m
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:38.1262832Z ^[[36;1m  dotnet build "$p" --configuration Release^[[0m
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:38.1264372Z ^[[36;1m  if [[ "$p" == *Test*.csproj ]]; then^[[0m
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:38.1265758Z ^[[36;1m    dotnet test "$p" --configuration Release --no-build^[[0m
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:38.1267060Z ^[[36;1m  fi^[[0m
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:38.1267914Z ^[[36;1mdone^[[0m
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:38.1308453Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:38.1309767Z env:
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:38.1310659Z   DOTNET_ROOT: /usr/share/dotnet
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:38.1311700Z ##[endgroup]
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:43.3233338Z   Determining projects to restore...
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:48.0589408Z   Restored /home/runner/work/EnvDoctor/EnvDoctor/feature-backend/tests/EnvDoctor.Api.Tests/EnvDoctor.Api.Tests.csproj (in 3.96 sec).
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:48.0591881Z   Restored /home/runner/work/EnvDoctor/EnvDoctor/feature-backend/src/EnvDoctor.Api.csproj (in 3.96 sec).
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:54.9782694Z   EnvDoctor.Api -> /home/runner/work/EnvDoctor/EnvDoctor/feature-backend/src/bin/Release/net10.0/EnvDoctor.Api.dll
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:55.9393680Z   EnvDoctor.Api.Tests -> /home/runner/work/EnvDoctor/EnvDoctor/feature-backend/tests/EnvDoctor.Api.Tests/bin/Release/net10.0/EnvDoctor.Api.Tests.dll
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:56.0186310Z 
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:56.0186991Z Build succeeded.
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:56.0187894Z     0 Warning(s)
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:56.0188301Z     0 Error(s)
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:56.0188528Z 
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:56.0189019Z Time Elapsed 00:00:13.69
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:57.5075846Z Test run for /home/runner/work/EnvDoctor/EnvDoctor/feature-backend/tests/EnvDoctor.Api.Tests/bin/Release/net10.0/EnvDoctor.Api.Tests.dll (.NETCoreApp,Version=v10.0)
+build-dotnet	UNKNOWN STEP	2026-12-08T03:28:58.0167768Z A total of 1 test files matched the specified pattern.
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:04.0430324Z 
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:04.0472405Z Passed!  - Failed:     0, Passed:   108, Skipped:     0, Total:   108, Duration: 3 s - EnvDoctor.Api.Tests.dll (net10.0)
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:04.8710593Z   Determining projects to restore...
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:04.8711192Z   All projects are up-to-date for restore.
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:05.0277759Z   EnvDoctor.Api -> /home/runner/work/EnvDoctor/EnvDoctor/feature-backend/src/bin/Release/net10.0/EnvDoctor.Api.dll
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:05.0318084Z 
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:05.0318594Z Build succeeded.
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:05.0319290Z     0 Warning(s)
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:05.0319701Z     0 Error(s)
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:05.0325938Z 
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:05.0326357Z Time Elapsed 00:00:00.28
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:05.8791990Z   Determining projects to restore...
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:05.9568984Z   Restored /home/runner/work/EnvDoctor/EnvDoctor/feature-infraestructura/src/EnvDoctor.Cli/EnvDoctor.Cli.csproj (in 7 ms).
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:05.9966906Z   Restored /home/runner/work/EnvDoctor/EnvDoctor/feature-infraestructura/tests/EnvDoctor.Cli.Tests/EnvDoctor.Cli.Tests.csproj (in 36 ms).
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:06.7240897Z   EnvDoctor.Cli -> /home/runner/work/EnvDoctor/EnvDoctor/feature-infraestructura/src/EnvDoctor.Cli/bin/Release/net10.0/envdoctor.dll
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:06.9823561Z   EnvDoctor.Cli.Tests -> /home/runner/work/EnvDoctor/EnvDoctor/feature-infraestructura/tests/EnvDoctor.Cli.Tests/bin/Release/net10.0/EnvDoctor.Cli.Tests.dll
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:06.9824860Z 
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:06.9825104Z Build succeeded.
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:06.9844248Z     0 Warning(s)
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:06.9845815Z     0 Error(s)
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:06.9846402Z 
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:06.9846690Z Time Elapsed 00:00:01.14
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:08.2786443Z Test run for /home/runner/work/EnvDoctor/EnvDoctor/feature-infraestructura/tests/EnvDoctor.Cli.Tests/bin/Release/net10.0/EnvDoctor.Cli.Tests.dll (.NETCoreApp,Version=v10.0)
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:08.4320912Z A total of 1 test files matched the specified pattern.
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:09.4493821Z 
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:09.4536864Z Passed!  - Failed:     0, Passed:    29, Skipped:     0, Total:    29, Duration: 154 ms - EnvDoctor.Cli.Tests.dll (net10.0)
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:10.8509125Z   Determining projects to restore...
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:10.8891442Z   All projects are up-to-date for restore.
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:10.9174707Z   EnvDoctor.Cli -> /home/runner/work/EnvDoctor/EnvDoctor/feature-infraestructura/src/EnvDoctor.Cli/bin/Release/net10.0/envdoctor.dll
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:10.9176621Z 
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:10.9177142Z Build succeeded.
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:10.9177806Z     0 Warning(s)
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:10.9178177Z     0 Error(s)
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:10.9178375Z 
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:10.9178568Z Time Elapsed 00:00:00.10
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:11.5345064Z Post job cleanup.
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:11.6913606Z Post job cleanup.
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:11.7954103Z [command]/usr/bin/git version
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:11.8018795Z git version 2.56.1
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:11.8064350Z Temporarily overriding HOME='/home/runner/work/_temp/82941729-4d83-4761-9718-24d382a1ea72' before making global git config changes
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:11.8066233Z Adding repository directory to the temporary git global config as a safe directory
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:11.8068256Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/EnvDoctor/EnvDoctor
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:11.8120570Z Removing SSH command configuration
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:11.8128298Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:11.8185438Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:11.8627789Z Removing HTTP extra header
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:11.8635687Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:11.8688710Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:11.9101406Z Removing includeIf entries pointing to credentials config files
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:11.9109353Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:11.9141797Z includeif.gitdir:/home/runner/work/EnvDoctor/EnvDoctor/.git.path
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:11.9143179Z includeif.gitdir:/home/runner/work/EnvDoctor/EnvDoctor/.git/worktrees/*.path
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:11.9144354Z includeif.gitdir:/github/workspace/.git.path
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:11.9145458Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:11.9151776Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/EnvDoctor/EnvDoctor/.git.path
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:11.9179839Z /home/runner/work/_temp/git-credentials-df9ebc6b-d756-4f8d-bdbf-67fbba2de028.config
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:11.9201604Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/EnvDoctor/EnvDoctor/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-df9ebc6b\-d756\-4f8d\-bdbf\-67fbba2de028\.config
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:11.9263471Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/EnvDoctor/EnvDoctor/.git/worktrees/*.path
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:11.9300874Z /home/runner/work/_temp/git-credentials-df9ebc6b-d756-4f8d-bdbf-67fbba2de028.config
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:11.9312683Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/EnvDoctor/EnvDoctor/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-df9ebc6b\-d756\-4f8d\-bdbf\-67fbba2de028\.config
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:11.9361385Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:11.9397912Z /github/runner_temp/git-credentials-df9ebc6b-d756-4f8d-bdbf-67fbba2de028.config
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:11.9406824Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-df9ebc6b\-d756\-4f8d\-bdbf\-67fbba2de028\.config
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:11.9458689Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:11.9497795Z /github/runner_temp/git-credentials-df9ebc6b-d756-4f8d-bdbf-67fbba2de028.config
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:11.9506971Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-df9ebc6b\-d756\-4f8d\-bdbf\-67fbba2de028\.config
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:11.9561832Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:11.9954266Z Removing credentials config '/home/runner/work/_temp/git-credentials-df9ebc6b-d756-4f8d-bdbf-67fbba2de028.config'
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:12.0184005Z Cleaning up orphan processes
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:12.0551053Z Terminate orphan process: pid (2591) (MSBuild)
+build-dotnet	UNKNOWN STEP	2026-12-08T03:29:12.0670303Z Terminate orphan process: pid (2678) (VBCSCompiler)

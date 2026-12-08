@@ -22,9 +22,11 @@ builder.Services.AddScoped<ScanService>();
 builder.Services.AddScoped<ConsentService>();
 builder.Services.AddScoped<AssistantService>();
 
-// IA (Fase 2, RFC-006): proveedor y modelo en "Ai"; la clave solo por AI_API_KEY o user-secrets.
+// IA local (RFC-009): Ollama con HttpClient tipado; proveedor, URL y modelo en la sección "Ai", sin clave.
 builder.Services.Configure<AiOptions>(builder.Configuration.GetSection(AiOptions.SectionName));
-builder.Services.AddSingleton<IAiClient, AiClient>();
+builder.Services.AddHttpClient<IAiClient, OllamaClient>()
+    // Si Ollama está apagado o no se encuentra, falla rápido en lugar de esperar todo el tiempo de la respuesta.
+    .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { ConnectTimeout = TimeSpan.FromSeconds(5) });
 
 builder.Services.AddControllers();
 builder.Services.AddProblemDetails();
