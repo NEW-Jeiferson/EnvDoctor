@@ -19,18 +19,45 @@ services:
     ports:
       - "127.0.0.1:8080:80"
 
+  # IA local (RFC-008): el modelo corre en este contenedor; ningun dato sale del equipo al preguntar.
+  ollama:
+    image: ${OLLAMA_IMAGE:-ollama/ollama:latest}
+    volumes:
+      - ollama-data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+
+  # Descarga el modelo una sola vez (queda en el volumen ollama-data) y termina.
+  ollama-pull:
+    image: ${OLLAMA_IMAGE:-ollama/ollama:latest}
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["ollama", "pull", "${OLLAMA_MODEL:-qwen3:4b}"]
+    restart: "no"
+
   api:
     build: ../../feature-backend
     depends_on:
       db:
         condition: service_healthy
+      ollama-pull:
+        condition: service_completed_successfully
     environment:
       ConnectionStrings__Default: Host=db;Port=5432;Database=envdoctor;Username=envdoctor
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD}
       Database__MigrateOnStartup: "true"
-      AI_API_KEY: ${AI_API_KEY:-}
+      Ai__Provider: ollama
+      Ai__BaseUrl: http://ollama:11434
+      Ai__Model: ${OLLAMA_MODEL:-qwen3:4b}
     ports:
       - "127.0.0.1:5080:8080"
 
 volumes:
   db-data:
+  ollama-data:
