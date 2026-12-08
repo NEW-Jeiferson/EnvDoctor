@@ -1,0 +1,3 @@
+PUT /api/projects/710e516c-53d8-4438-be9b-6de0ebba4428/consent => 200 (0.109s)
+POST /api/scans/2eaceea2-c0dd-4e77-960d-ed043a2d9e83/assistant => 502 (0.061s)
+DELETE /api/projects/710e516c-53d8-4438-be9b-6de0ebba4428/consent => 200 (0.01s)

@@ -48,7 +48,7 @@
 
 ### Backend (B)
 
-**B-06, B-07 y B-08: prueba real sin Docker** (2026-12-07, de 16:28 a 16:30, hora de Bolivia, UTC-4)
+**B-06, B-07 y B-08: prueba real sin Docker** (2026-12-07, de 16:28 a 16:30, UTC-4)
 
 - **Entorno:** Windows 11, Ollama 0.40.5 con `qwen3:4b` en CPU, PostgreSQL 18 (`postgres:18-alpine`) y la API en Release con las migraciones aplicadas al iniciar.
 - **Informe:** el CLI analizó RutaCompartida, un proyecto real sin datos privados: 6 archivos y 3 hallazgos DEP007 (versiones flotantes de NuGet).
@@ -86,7 +86,7 @@ Respuesta de Ollama (resumida):
 
 **Verificación tras integrar RFC-008:** `feature/backend` incorpora `origin/develop` hasta `1a29809` mediante fast-forward, sin conflictos y conservando los cambios locales del RFC-009. `dotnet build EnvDoctor.sln --no-restore` terminó sin errores ni advertencias; `dotnet test EnvDoctor.sln --no-build --no-restore` pasó las 137 pruebas (108 de la API y 29 del CLI).
 
-**B-09: integración con Docker y consulta sin internet** (2026-12-07, hora de Bolivia, UTC-4)
+**B-09: integración con Docker y consulta sin internet** (2026-12-07, UTC-4)
 
 - Se trasladó el disco de datos de Docker Desktop a `D:\DockerDesktop\DockerDesktopWSL` desde su configuración, conservando los contenedores y volúmenes existentes. Esto resolvió la falta de espacio de C:.
 - `docker compose -f feature-infraestructura/docker/docker-compose.yml config --quiet` y `up --build -d` terminaron correctamente. La API y la web se construyeron; PostgreSQL 18 y Ollama quedaron disponibles; `ollama-pull` terminó con código 0.
@@ -107,4 +107,8 @@ Respuesta de Ollama (resumida):
 
 La red normal del Compose se restauró al finalizar, se reiniciaron la API y la web para renovar las conexiones y Ollama volvió a arrancar. Se verificó HTTP 200 tanto en `/health` de la API como en la web desde el equipo. Esta prueba verifica la integración por HTTP y la consulta sin internet con el entorno ya preparado; no comprueba un arranque completo sin internet ni la interacción visual del navegador.
 
-Evidencias locales (fuera del repositorio): `evidencias-rfc009/`, en la carpeta superior del checkout: `docker-build.txt`, `docker-up-reintento.txt`, `docker-red-aislada.txt`, `docker-prueba.txt`, `docker-resultados.json`, `docker-respuesta-asistente.json`, `docker-prueba-error.txt`, `docker-resultados-error.json`, `docker-revision-logs.json` y `docker-log-api.txt`. El script reproducible es `prueba-docker.mjs`.
+Las evidencias de B-09 se incluyen en [docs/evidencias/rfc009](evidencias/rfc009/README.md): registros de construcción y arranque, resultados HTTP, aislamiento de red, respuesta con citas, revisión de logs y script de prueba. Los registros originales adicionales se conservan en la carpeta local `evidencias-rfc009/`, en la carpeta superior del checkout.
+
+**CI del PR #23:** la ejecución [47979078375](https://github.com/NEW-Jeiferson/EnvDoctor/actions/runs/47979078375), correspondiente al commit `4011f50`, terminó correctamente. El [log de build-dotnet](evidencias/rfc009/ci-dotnet.txt) contiene 108 pruebas API y 29 CLI aprobadas, sin errores de compilación. La siguiente es una captura real de GitHub tomada el 2026-12-08; los registros Docker anteriores son archivos de ejecución, no capturas de terminal.
+
+![CI del RFC-009 completado correctamente en GitHub](evidencias/rfc009/ci-github.jpg)

@@ -11,7 +11,7 @@
 | Prioridad | Alta |
 | Estado | En revisión |
 | Fase | 3 |
-| Rama y pull request | feature/backend hacia develop |
+| Rama y pull request | feature/backend hacia develop — [PR #23](https://github.com/NEW-Jeiferson/EnvDoctor/pull/23) |
 
 ## 2. Descripción del cambio
 
@@ -75,6 +75,7 @@ La guía de la Fase 3 asigna a B el cambio del cliente de IA, la revisión de se
 | Pruebas | feature-backend/tests/EnvDoctor.Api.Tests (OllamaClientTests.cs nuevo, AiClientTests.cs eliminado, AssistantApiTests.cs y Support/FakeAiClient.cs) | Crear, modificar y eliminar |
 | Documentación | feature-backend/docs/02-arquitectura.md, 04-api.md y 08-seguridad-privacidad.md | Modificar |
 | Plan de pruebas | docs/09-plan-pruebas.md (parte de B) | Modificar |
+| Evidencias de pruebas | docs/evidencias/rfc009/ (registros, resultados JSON, script, captura de CI e índice) | Crear |
 | Este RFC | docs/rfc/RFC-009-ia-local-ollama.md | Crear |
 
 ## 5. Análisis de impacto
@@ -128,6 +129,8 @@ La guía de la Fase 3 asigna a B el cambio del cliente de IA, la revisión de se
 Revertir el pull request con un nuevo pull request (git revert) o volver a la etiqueta v0.2.0 y restaurar `AI_API_KEY`. No hay migración de base de datos; los consentimientos de gemini siguen en la tabla y vuelven a valer si se regresa a Gemini.
 
 ## 10. Aprobaciones
+
+PR #23 abierto y pendiente de revisión. Las decisiones y el cierre se completarán con la aprobación e integración; no se registran aprobaciones anticipadas.
 
 | Integrante | Rol | Decisión | Fecha | Comentarios |
 |---|---|---|---|---|

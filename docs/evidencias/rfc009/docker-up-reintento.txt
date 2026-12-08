@@ -1,0 +1,148 @@
+ Image envdoctor-web Building 
+ Image envdoctor-api Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.11kB 0.0s done
+#1 DONE 0.0s
+
+#2 [web internal] load build definition from Dockerfile
+#2 transferring dockerfile: 459B done
+#2 DONE 0.0s
+
+#3 [api internal] load build definition from Dockerfile
+#3 transferring dockerfile: 465B done
+#3 DONE 0.0s
+
+#4 [api internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+#4 ...
+
+#5 [web internal] load metadata for docker.io/library/nginx:alpine
+#5 DONE 0.5s
+
+#6 [web internal] load metadata for docker.io/library/node:26-alpine
+#6 DONE 0.5s
+
+#7 [web internal] load .dockerignore
+#7 transferring context: 82B done
+#7 DONE 0.0s
+
+#8 [web build 1/5] FROM docker.io/library/node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb
+#8 resolve docker.io/library/node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb 0.0s done
+#8 DONE 0.0s
+
+#9 [web stage-1 1/4] FROM docker.io/library/nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
+#9 resolve docker.io/library/nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae 0.0s done
+#9 DONE 0.0s
+
+#10 [web internal] load build context
+#10 transferring context: 633B done
+#10 DONE 0.0s
+
+#11 [web build 2/5] WORKDIR /app
+#11 CACHED
+
+#12 [web build 5/5] RUN npx --yes -p typescript@5 tsc -p tsconfig.json
+#12 CACHED
+
+#13 [web build 3/5] COPY tsconfig.json ./
+#13 CACHED
+
+#14 [web stage-1 2/4] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#14 CACHED
+
+#15 [web stage-1 3/4] COPY index.html styles.css /usr/share/nginx/html/
+#15 CACHED
+
+#16 [web build 4/5] COPY src ./src
+#16 CACHED
+
+#17 [web stage-1 4/4] COPY --from=build /app/dist /usr/share/nginx/html/dist
+#17 CACHED
+
+#4 [api internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+#4 DONE 0.6s
+
+#18 [api internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0
+#18 DONE 0.6s
+
+#19 [web] exporting to image
+#19 exporting layers done
+#19 exporting manifest sha256:bd39ffaf95da2248fba48c9bebdf50fbb7d16c2ddcc80fd7fbbfa50c3af8da13
+#19 ...
+
+#20 [api internal] load .dockerignore
+#20 transferring context: 112B done
+#20 DONE 0.0s
+
+#21 [api build 1/6] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:cf3f65c82e25016f002204a1940137934f5a368b4fa7084b6b744b08a4832eff
+#21 resolve mcr.microsoft.com/dotnet/sdk:10.0@sha256:cf3f65c82e25016f002204a1940137934f5a368b4fa7084b6b744b08a4832eff 0.1s done
+#21 DONE 0.1s
+
+#22 [api stage-1 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:446dbac5f41166b69462c29c109999b5bfc893993c4fe112cfe4a25e953272c5
+#22 resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:446dbac5f41166b69462c29c109999b5bfc893993c4fe112cfe4a25e953272c5 0.1s done
+#22 DONE 0.1s
+
+#23 [api internal] load build context
+#23 transferring context: 2.34kB done
+#23 DONE 0.0s
+
+#19 [web] exporting to image
+#19 exporting manifest sha256:bd39ffaf95da2248fba48c9bebdf50fbb7d16c2ddcc80fd7fbbfa50c3af8da13 done
+#19 exporting config sha256:10976e5d2667e12134e9be47e40e1d7d4ab58a8834dd3b6f9d46681f42582c54 done
+#19 exporting attestation manifest sha256:c9c9c710ad54580c9325a5d7c2dc5d5d8c58c4b4185eb0a510270f0586b52d86 0.0s done
+#19 exporting manifest list sha256:790da2dbdf7232949f7f864e52e6562e007eb01ecdb11b058ecc81bb2105343d 0.0s done
+#19 naming to docker.io/library/envdoctor-web:latest done
+#19 unpacking to docker.io/library/envdoctor-web:latest done
+#19 DONE 0.2s
+
+#24 [api build 2/6] WORKDIR /app
+#24 CACHED
+
+#25 [api build 3/6] COPY src/EnvDoctor.Api.csproj src/
+#25 CACHED
+
+#26 [api build 4/6] RUN dotnet restore src/EnvDoctor.Api.csproj
+#26 CACHED
+
+#27 [api stage-1 2/3] WORKDIR /app
+#27 CACHED
+
+#28 [api build 5/6] COPY src/ src/
+#28 CACHED
+
+#29 [api build 6/6] RUN dotnet publish src/EnvDoctor.Api.csproj -c Release -o /out --no-restore
+#29 CACHED
+
+#30 [api stage-1 3/3] COPY --from=build /out .
+#30 CACHED
+
+#31 [api] exporting to image
+#31 exporting layers done
+#31 exporting manifest sha256:c213d56532b9d9896084a3078b809b009ef8dc7d415b14aae47ce8841669b609 done
+#31 exporting config sha256:a55d4bbfe1b473e45ad071a6111b3d295261fb212d8e57dd6f4b2d98e17f6530 done
+#31 exporting attestation manifest sha256:93e6d2f84a55ae5ead6c1b9ffcac7f905b84e7f454a52270e8ae300d61b1e08c 0.0s done
+#31 exporting manifest list sha256:773d09ef542cb4d70604bf3fe0af98de70d7b287f280da2126ef9b98b1528214 0.0s done
+#31 naming to docker.io/library/envdoctor-api:latest
+#31 naming to docker.io/library/envdoctor-api:latest done
+#31 unpacking to docker.io/library/envdoctor-api:latest 0.0s done
+#31 DONE 0.2s
+
+#32 [web] resolving provenance for metadata file
+#32 DONE 0.0s
+
+#33 [api] resolving provenance for metadata file
+#33 DONE 0.0s
+ Image envdoctor-web Built 
+ Image envdoctor-api Built 
+ Container envdoctor-web-1 Running 
+ Container envdoctor-ollama-1 Running 
+ Container envdoctor-db-1 Running 
+ Container envdoctor-ollama-1 Waiting 
+ Container envdoctor-ollama-1 Healthy 
+ Container envdoctor-ollama-pull-1 Starting 
+ Container envdoctor-ollama-pull-1 Started 
+ Container envdoctor-ollama-pull-1 Waiting 
+ Container envdoctor-db-1 Waiting 
+ Container envdoctor-db-1 Healthy 
+ Container envdoctor-ollama-pull-1 Exited 
+ Container envdoctor-api-1 Starting 
+ Container envdoctor-api-1 Started 

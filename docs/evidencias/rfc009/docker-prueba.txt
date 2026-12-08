@@ -1,0 +1,11 @@
+Sin salida a internet: ENETUNREACH
+Web HTTP 200 en red aislada
+POST /api/scans => 201 (0.836s)
+GET /api/scans/2eaceea2-c0dd-4e77-960d-ed043a2d9e83 => 200 (0.184s)
+GET /api/projects => 200 (0.065s)
+POST /api/scans/2eaceea2-c0dd-4e77-960d-ed043a2d9e83/assistant => 403 (0.1s)
+PUT /api/projects/710e516c-53d8-4438-be9b-6de0ebba4428/consent => 200 (0.073s)
+POST /api/scans/2eaceea2-c0dd-4e77-960d-ed043a2d9e83/assistant => 200 (53.165s)
+DELETE /api/projects/710e516c-53d8-4438-be9b-6de0ebba4428/consent => 200 (0.048s)
+POST /api/scans/2eaceea2-c0dd-4e77-960d-ed043a2d9e83/assistant => 403 (0.018s)
+PASS: 3 citas validas; descartadas=0
