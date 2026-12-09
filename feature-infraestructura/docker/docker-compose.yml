@@ -30,7 +30,8 @@ services:
       timeout: 10s
       retries: 12
 
-  # Descarga el modelo una sola vez (queda en el volumen ollama-data) y termina.
+  # Descarga el modelo solo si todavia no esta en el volumen ollama-data y termina (RFC-011).
+  # Si ya esta, no sale a internet: asi el Compose arranca sin red despues de la primera vez.
   ollama-pull:
     image: ${OLLAMA_IMAGE:-ollama/ollama:latest}
     depends_on:
@@ -38,7 +39,17 @@ services:
         condition: service_healthy
     environment:
       OLLAMA_HOST: http://ollama:11434
-    entrypoint: ["ollama", "pull", "${OLLAMA_MODEL:-qwen3:4b}"]
+      MODEL: ${OLLAMA_MODEL:-qwen3:4b}
+    entrypoint:
+      - sh
+      - -c
+      - |
+        if ollama list | awk 'NR>1 {print $$1}' | grep -qE "^$$MODEL(:latest)?$$"; then
+          echo "Modelo $$MODEL ya descargado: no se necesita internet."
+        else
+          echo "Descargando el modelo $$MODEL (requiere internet una sola vez)..."
+          ollama pull "$$MODEL"
+        fi
     restart: "no"
 
   api:

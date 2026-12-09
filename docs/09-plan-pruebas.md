@@ -1,12 +1,18 @@
 # Plan de pruebas
 
 **Responsable:** Cada quien su parte  
-**Versión:** _  
-**Fecha:** _
+**Versión:** 1.0  
+**Fecha:** 2026-12-09
 
 ## Alcance
 
 <!-- Qué se prueba -->
+
+### Infraestructura (A, RFC-011)
+
+- **CLI y reglas** (`feature-infraestructura/src`): detección de archivos, versiones, dependencias, Docker y puertos.
+- **Pruebas automáticas:** `feature-infraestructura/tests/EnvDoctor.Cli.Tests` (xUnit), en el CI.
+- **Pruebas manuales:** el CLI contra proyectos rotos creados a propósito; el Compose completo con y sin internet; revisión de seguridad (secretos, lectura limitada a la carpeta).
 
 ### Backend (B, RFC-009)
 
@@ -33,6 +39,27 @@
 |---|---|---|---|---|---|
 |   |   |   |   |   |   |
  -->
+
+### Infraestructura (A)
+
+"Pendiente" significa que el caso aún no se ejecutó en el equipo de A; se completa con la fecha y el resultado real.
+
+| ID | Caso | Pasos | Resultado esperado | Resultado obtenido | Responsable |
+|---|---|---|---|---|---|
+| A-01 | Pruebas automáticas | `dotnet test EnvDoctor.sln` | Todas en verde | Correcto (2026-12-09, 9:53): 137 pruebas, 0 fallidas, 0 omitidas; compilación correcta en 27,2 s | A |
+| A-02 | Carpeta vacía | CLI sobre una carpeta sin archivos de configuración | `SCAN001` (advertencia) y ningún archivo | Correcto (2026-12-09): `SCAN001` y 0 archivos | A |
+| A-03 | Node sin archivo de bloqueo y motor imposible | `package.json` con dependencias y `engines.node >=99` | `DEP002` y `NODE002` | Correcto (2026-12-09): `DEP002` y `NODE002` | A |
+| A-04 | .NET roto | `global.json` con SDK 1.0.100, `net99.0` y paquete con versión `13.*` | `NET002`, `NET003` (error) y `DEP007` | Correcto (2026-12-09): los tres hallazgos | A |
+| A-05 | Python imposible | `pyproject.toml` con `>=3.99` y `requirements.txt` sin versiones | `PY002` y `DEP005` | Correcto (2026-12-09): ambos hallazgos | A |
+| A-06 | Docker y puertos | Compose con el puerto 8080 repetido y contraseña escrita; `Dockerfile` con `node:latest` | `PORT001` (error), `DOCK004` y `DOCK005` | Correcto (2026-12-09): los tres. `DOCK004` lista `node:latest` del Dockerfile; no lista `postgres:latest` ni `nginx` del Compose | A |
+| A-07 | Archivo sensible | Carpeta con `.env` (`API_KEY=...`) y `package.json` | `.env` no aparece en el informe y su contenido tampoco | Correcto (2026-12-09): solo aparece `package.json`; el valor del `.env` no está en el JSON | A |
+| A-08 | Carpeta inexistente | `envdoctor /no/existe` | Mensaje claro y código de salida distinto de 0 | Correcto (2026-12-09): "La carpeta no existe" y código 1 | A |
+| A-09 | Compose sin internet | Con el modelo ya descargado y sin red: `docker compose ... up -d` | `ollama-pull` termina sin descargar y la API inicia | Correcto (2026-12-09, 9:51): con el wifi apagado, `down` y `up -d` sin `--build`; `ollama-pull` terminó en `Exited (0)` con el mensaje "Modelo qwen3:4b ya descargado: no se necesita internet."; db y ollama `healthy`; API y web arriba | A |
+| A-10 | Compose desde cero | Volumen `ollama-data` vacío, con internet: `up --build -d` | `ollama-pull` descarga el modelo y termina con éxito | No ejecutado con el script nuevo: exige borrar el volumen y bajar 2,5 GB. Con internet y el modelo presente, `up --build -d` terminó con `ollama-pull` en `Exited (0)` (2026-12-09, 9:41). La descarga desde cero con `ollama pull` se comprobó en el RFC-008 | A |
+| A-11 | De punta a punta | Informe del CLI a la API, consentimiento y pregunta al asistente desde la web | Respuesta con citas válidas | Correcto (2026-12-09, 9:43 a 9:46): con el wifi apagado, informe de EnvDoctor en el historial, consentimiento para la IA local aceptado y pregunta "¿Cómo resuelvo ese problema?"; el asistente respondió con "Basado en: DOCK001". Observación: el texto de la respuesta incluye "(citations: DOCK001)" escrito por el modelo | A |
+| A-12 | Imágenes y CLI publicados | Etiqueta `v1.0.0`: workflow `Publicar imagenes` | Imágenes en GHCR y `envdoctor-v1.0.0-win-x64.zip` y `-linux-x64.zip` en el Release | Pendiente (se verifica al crear la etiqueta) | A |
+
+Los casos A-02 a A-08 se ejecutaron con el CLI compilado de `develop` (`daf7ff2`) en un entorno Linux; los proyectos de prueba se crearon a propósito y no contienen datos reales. En ese entorno Docker no estaba disponible, por eso `DOCK002` informó que el servicio de Docker no respondía.
 
 ### Backend (B)
 
@@ -161,3 +188,15 @@ Capturas en `docs/evidencias/rfc010/`, sin contraseñas ni datos privados (usar 
 | C-15 | 360 px | [C-15-360-dialogo.png](evidencias/rfc010/C-15-360-dialogo.png), [C-15-360-chat.png](evidencias/rfc010/C-15-360-chat.png) |
 
 **Cómo se probó (2026-12-08, Ronald, C):** Docker Desktop 4.101 con el Compose del RFC-008 (`docker compose up --build`), API del RFC-009 y Ollama con `qwen3:4b` en CPU, sin tarjeta gráfica. Los informes se generaron con el CLI real (`dotnet run --project feature-infraestructura/src/EnvDoctor.Cli`) sobre el propio repositorio (0 hallazgos) y sobre un proyecto de ejemplo con errores a propósito (`demo-tienda`: 1 error y 6 advertencias). Las capturas y medidas se tomaron con Chrome 158 sin interfaz, controlado por un script (puppeteer-core), a 1280×900, 768×1024 y 360×800. La única petición fallida en la consola fue `favicon.ico` (404), que no afecta. **No se probó** el 503 (exige cambiar la configuración de la API en el Compose de A) ni con lector de pantalla real; el contraste no se midió con herramienta.
+
+### Infraestructura (A)
+
+Capturas en `docs/evidencias/rfc011/`, tomadas el 2026-12-09 en el equipo de A. No contienen contraseñas; la de PostgreSQL solo vive en la terminal.
+
+| Caso | Captura | Qué muestra |
+|---|---|---|
+| A-01 | [A-01-pruebas-automaticas.png](evidencias/rfc011/A-01-pruebas-automaticas.png) | `dotnet test`: 137 correctas, 0 fallidas |
+| A-09 | [A-09-arranque-sin-internet.png](evidencias/rfc011/A-09-arranque-sin-internet.png) | Con el wifi apagado (ícono de red en la barra), `down` y `up -d`: `ollama-pull` en `Exited (0)` y el mensaje "Modelo qwen3:4b ya descargado: no se necesita internet." |
+| A-10 | [A-10-arranque-con-internet-modelo-presente.png](evidencias/rfc011/A-10-arranque-con-internet-modelo-presente.png) | Con internet y el modelo ya en el volumen: `up --build -d` termina con `ollama-pull` en `Exited (0)` y el log "ya descargado" |
+| A-11 | [A-11-consentimiento-pendiente.png](evidencias/rfc011/A-11-consentimiento-pendiente.png) | Web con el informe y el consentimiento aún sin aceptar |
+| A-11 | [A-11-informe-sin-internet.png](evidencias/rfc011/A-11-informe-sin-internet.png) | Con el consentimiento aceptado (9:43), el asistente responde con "Basado en: DOCK001" sin internet |
