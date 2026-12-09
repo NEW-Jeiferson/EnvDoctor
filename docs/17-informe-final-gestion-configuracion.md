@@ -80,4 +80,4 @@ EnvDoctor se desarrolló en tres fases de una semana, con tres integrantes y con
 
 ## 8. Auditoría al cierre
 
-Se compararon los RFC cerrados con los pull requests y el CI de cada fase (sección 5). Pendiente al escribir este informe: aprobar el pull request `BL-3: cierre de la Fase 3`, crear la etiqueta `v1.0.0` y verificar el caso A-12 del plan de pruebas (imágenes y binarios del CLI en el Release).
+Se compararon los RFC cerrados con los pull requests y el CI de cada fase (sección 5). El pull request `BL-3: cierre de la Fase 3` (#31) se unió a `main` con merge commit el 2026-12-09 (`cd676d0`) y se creó la etiqueta anotada `v1.0.0` sobre ese commit. `Publicar imagenes` #4 terminó en verde y el Release incluye el CLI para Windows y Linux (caso A-12). GitGuardian marcó 2 falsos positivos de la Fase 2 en ese pull request (datos falsos de las pruebas del enmascarado y una referencia a variable de entorno en el Compose); se resolvieron en su panel.
