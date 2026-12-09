@@ -14,7 +14,7 @@ Cada línea base es un tag anotado en `main` con formato `vX.Y.Z`. Ese tag tambi
 |---|---|---|---|---|
 | BL-1 | v0.1.0 | 1 | A: detección de archivos de configuración con lectura limitada a la carpeta elegida, repositorio y ramas, Docker y Compose iniciales, CI básico. B: API, datos y endpoints. C: maqueta y TypeScript. Documentación de gestión de la configuración, modelo de RFC y contrato del informe. | Aprobada |
 | BL-2 | v0.2.0 | 2 | A: revisión de versiones, dependencias, Docker y puertos. B: IA, ocultar secretos y consentimiento. C: informe, chat e historial. | Aprobada |
-| BL-3 | v1.0.0 | 3 | A: IA local en el Compose, arranque sin internet, pruebas, seguridad y empaquetado del CLI. B: IA local con Ollama en la API. C: interfaz final y guion de la demostración. Documentación final. | En revisión |
+| BL-3 | v1.0.0 | 3 | A: IA local en el Compose, arranque sin internet, pruebas, seguridad y empaquetado del CLI. B: IA local con Ollama en la API. C: interfaz final y guion de la demostración. Documentación final. | Aprobada |
 
 ## RFC incluidos en cada línea base
 
