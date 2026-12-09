@@ -66,7 +66,7 @@
 
             <section id="asistente" class="card" aria-labelledby="asistente-titulo">
                 <h2 id="asistente-titulo">Asistente</h2>
-                <ol id="chat-messages" class="chat" aria-live="polite"></ol>
+                <ol id="chat-messages" class="chat" aria-live="polite" aria-relevant="additions" aria-label="Conversación con el asistente"></ol>
                 <form id="chat-form" class="chat-form">
                     <label for="chat-question" class="visually-hidden">Pregunta para el asistente</label>
                     <textarea id="chat-question" rows="3" placeholder="Escribe una pregunta sobre el informe (3 a 1000 caracteres)"></textarea>
@@ -82,21 +82,20 @@
 
     <dialog id="consent-dialog" class="dialog" aria-labelledby="consent-dialog-title">
         <h2 id="consent-dialog-title">Antes de usar el asistente de IA</h2>
-        <p>Para responder tus preguntas, EnvDoctor enviará a la API de <strong>Gemini</strong> (Google) los siguientes datos de este proyecto:</p>
+        <div class="info-box" role="note">
+            <p><strong>El asistente usa un modelo de IA que corre en este equipo</strong> (Ollama, dentro del Docker Compose). Los datos de este proyecto <strong>no salen de aquí</strong>: no se envían a internet ni a ningún servicio externo.</p>
+        </div>
+        <p>Para responder tus preguntas, EnvDoctor le pasará al modelo local:</p>
         <ul class="consent-list">
             <li>Los hallazgos del informe (código, gravedad, categoría, mensaje, archivo y recomendación), con los posibles secretos enmascarados.</li>
             <li>La lista de archivos de configuración detectados (ruta y tipo).</li>
             <li>Las preguntas que escribas en el chat, también enmascaradas.</li>
         </ul>
-        <p><strong>No se envía</strong> el contenido de tus archivos ni el detalle de los archivos sensibles (<span class="mono">.env</span>, claves, certificados).</p>
-        <div class="warning-box" role="note">
-            <p><strong>Aviso importante:</strong> EnvDoctor usa el <strong>nivel gratuito</strong> de la API de Gemini. En ese nivel, <strong>revisores humanos de Google pueden leer lo que se envía y lo que se responde</strong>, y Google puede usarlo para mejorar sus productos.</p>
-            <p><strong>No envíes datos sensibles, confidenciales ni personales.</strong> El enmascarado de secretos no garantiza detectarlos todos.</p>
-        </div>
-        <p class="hint">El consentimiento vale solo para este proyecto y este proveedor. Puedes revocarlo cuando quieras.</p>
+        <p><strong>No se le pasa</strong> el contenido de tus archivos ni el detalle de los archivos sensibles (<span class="mono">.env</span>, claves, certificados).</p>
+        <p class="hint">El enmascarado de secretos no garantiza detectarlos todos. En un equipo sin tarjeta gráfica las respuestas pueden tardar más de un minuto. El consentimiento vale solo para este proyecto y este proveedor; puedes revocarlo cuando quieras.</p>
         <label class="check">
             <input id="consent-check" type="checkbox">
-            <span>Leí el aviso y entiendo que revisores humanos pueden leer lo que se envía y se responde.</span>
+            <span>Leí el aviso y acepto que los hallazgos enmascarados y mis preguntas se analicen con el modelo local.</span>
         </label>
         <div class="actions">
             <button id="consent-accept" type="button" class="btn btn-primary" disabled>Acepto y continuar</button>

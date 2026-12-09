@@ -1,0 +1,50 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/scans",
+    "status": 201,
+    "seconds": 0.836
+  },
+  {
+    "method": "GET",
+    "path": "/api/scans/2eaceea2-c0dd-4e77-960d-ed043a2d9e83",
+    "status": 200,
+    "seconds": 0.184
+  },
+  {
+    "method": "GET",
+    "path": "/api/projects",
+    "status": 200,
+    "seconds": 0.065
+  },
+  {
+    "method": "POST",
+    "path": "/api/scans/2eaceea2-c0dd-4e77-960d-ed043a2d9e83/assistant",
+    "status": 403,
+    "seconds": 0.1
+  },
+  {
+    "method": "PUT",
+    "path": "/api/projects/710e516c-53d8-4438-be9b-6de0ebba4428/consent",
+    "status": 200,
+    "seconds": 0.073
+  },
+  {
+    "method": "POST",
+    "path": "/api/scans/2eaceea2-c0dd-4e77-960d-ed043a2d9e83/assistant",
+    "status": 200,
+    "seconds": 53.165
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/projects/710e516c-53d8-4438-be9b-6de0ebba4428/consent",
+    "status": 200,
+    "seconds": 0.048
+  },
+  {
+    "method": "POST",
+    "path": "/api/scans/2eaceea2-c0dd-4e77-960d-ed043a2d9e83/assistant",
+    "status": 403,
+    "seconds": 0.018
+  }
+]

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "0.1",
+  "projectName": "RutaCompartida",
+  "generatedAt": "2026-12-07T20:28:31.1911509+00:00",
+  "files": [
+    {
+      "path": "Dockerfile",
+      "type": "dockerfile"
+    },
+    {
+      "path": "RutaCompartida.Api/RutaCompartida.Api.csproj",
+      "type": "dotnet-project"
+    },
+    {
+      "path": "RutaCompartida.Maui/RutaCompartida.Maui.csproj",
+      "type": "dotnet-project"
+    },
+    {
+      "path": "RutaCompartida.Shared/RutaCompartida.Shared.csproj",
+      "type": "dotnet-project"
+    },
+    {
+      "path": "RutaCompartida.Tests/RutaCompartida.Tests.csproj",
+      "type": "dotnet-project"
+    },
+    {
+      "path": "RutaCompartida.sln",
+      "type": "dotnet-solution"
+    }
+  ],
+  "findings": [
+    {
+      "id": "DEP007",
+      "severity": "warning",
+      "category": "dependencias",
+      "message": "Hay 7 paquetes NuGet con versi\u00F3n flotante (*).",
+      "file": "RutaCompartida.Api/RutaCompartida.Api.csproj",
+      "recommendation": "Usa una versi\u00F3n exacta para que la compilaci\u00F3n sea repetible."
+    },
+    {
+      "id": "DEP007",
+      "severity": "warning",
+      "category": "dependencias",
+      "message": "Hay 5 paquetes NuGet con versi\u00F3n flotante (*).",
+      "file": "RutaCompartida.Maui/RutaCompartida.Maui.csproj",
+      "recommendation": "Usa una versi\u00F3n exacta para que la compilaci\u00F3n sea repetible."
+    },
+    {
+      "id": "DEP007",
+      "severity": "warning",
+      "category": "dependencias",
+      "message": "Hay 6 paquetes NuGet con versi\u00F3n flotante (*).",
+      "file": "RutaCompartida.Tests/RutaCompartida.Tests.csproj",
+      "recommendation": "Usa una versi\u00F3n exacta para que la compilaci\u00F3n sea repetible."
+    }
+  ]
+}
