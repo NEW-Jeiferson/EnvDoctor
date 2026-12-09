@@ -57,7 +57,7 @@ EnvDoctor se desarrolló en tres fases de una semana, con tres integrantes y con
 | 008 | A | IA local con Ollama en el Compose | #22 | Implementado |
 | 009 | B | Asistente con IA local en la API | #23 | Implementado |
 | 010 | C | Interfaz final y guion de la demostración | #24 | Implementado |
-| 011 | A | Arranque sin internet, pruebas, empaquetado y cierre de BL-3 | Ver RFC-011 | Ver RFC-011 |
+| 011 | A | Arranque sin internet, pruebas, empaquetado y cierre de BL-3 | #29 | Implementado |
 
 ## 6. Control de calidad y seguridad
 
@@ -80,4 +80,4 @@ EnvDoctor se desarrolló en tres fases de una semana, con tres integrantes y con
 
 ## 8. Auditoría al cierre
 
-Se compararon los RFC cerrados con los pull requests y el CI de cada fase (sección 5). Pendiente al escribir este informe: cerrar el RFC-011, aprobar el pull request `BL-3: cierre de la Fase 3`, crear la etiqueta `v1.0.0` y completar los casos A-09 a A-12 del plan de pruebas.
+Se compararon los RFC cerrados con los pull requests y el CI de cada fase (sección 5). Pendiente al escribir este informe: aprobar el pull request `BL-3: cierre de la Fase 3`, crear la etiqueta `v1.0.0` y verificar el caso A-12 del plan de pruebas (imágenes y binarios del CLI en el Release).
