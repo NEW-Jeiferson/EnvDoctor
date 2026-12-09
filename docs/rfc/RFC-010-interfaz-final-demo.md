@@ -9,9 +9,9 @@
 | Fecha | 2026-12-08 |
 | Tipo | Normal |
 | Prioridad | Alta |
-| Estado | En revisión |
+| Estado | Implementado |
 | Fase | 3 |
-| Rama y pull request | feature/frontend hacia develop, pull request pendiente |
+| Rama y pull request | feature/frontend hacia develop, [pull request #24](https://github.com/NEW-Jeiferson/EnvDoctor/pull/24) |
 
 ## 2. Descripción del cambio
 
@@ -105,14 +105,14 @@ Volver a `v0.2.0` (revertir el pull request con git revert). No hay datos que mi
 
 | Integrante | Rol | Decisión | Fecha | Comentarios |
 |---|---|---|---|---|
-| | A | | | |
-| | B | | | |
+| Jeiferson | A | Aprobado | 2026-12-09 | Aprobó el pull request #24 sobre el commit 94c4ef2 |
+| Luis Alejandro | B | | | |
 | Ronald | C | Solicitante | 2026-12-08 | |
 
 ## 11. Cierre
 
 | Campo | Valor |
 |---|---|
-| Fecha de implementación | |
-| Resultado | |
-| Versión o etiqueta | v1.0.0 (BL-3) |
+| Fecha de implementación | 2026-12-09 |
+| Resultado | Unido a develop con el pull request #24 (commit 3c09c00). CI (build-dotnet y build-frontend), validar-rfc y GitGuardian en verde. Probado por C con Docker Compose, informes reales del CLI y Ollama `qwen3:4b` en CPU a 1280, 768 y 360 px: casos C-01 a C-15 correctos, con capturas en `docs/evidencias/rfc010/`. Sin probar: 503, lector de pantalla real, contraste con herramienta y ensayo de la demo sin internet |
+| Versión o etiqueta | v1.0.0 (BL-3, pendiente) |
