@@ -1,21 +1,32 @@
 # Documentación de la API
 
 **Responsable:** B  
-**Versión:** 0.2  
-**Fecha:** 2026-12-02
+**Versión:** 0.3  
+**Fecha:** 2026-12-07
 
 ## URL base y autenticación
 
 | Entorno | URL base | Cómo se inicia |
 |---|---|---|
-| Desarrollo | `http://localhost:5080` | `dotnet run --project feature-backend/src` |
-| Docker Compose | `http://127.0.0.1:5080` (servicio `api`, solo en 127.0.0.1) | `docker compose -f feature-infraestructura/docker/docker-compose.yml up --build -d` con `POSTGRES_PASSWORD` y `AI_API_KEY` definidas en la terminal (RFC-005) |
+| Desarrollo | `http://localhost:5080` | `dotnet run --project feature-backend/src`, con `POSTGRES_PASSWORD` definida y Ollama en `http://localhost:11434` con el modelo descargado (`ollama pull qwen3:4b`) |
+| Docker Compose | `http://127.0.0.1:5080` (servicio `api`, solo en 127.0.0.1) | `docker compose -f feature-infraestructura/docker/docker-compose.yml up --build -d` con `POSTGRES_PASSWORD` definida en la terminal. El Compose (RFC-008) incluye Ollama y le pasa a la API `Ai__Provider=ollama`, `Ai__BaseUrl=http://ollama:11434` y `Ai__Model=qwen3:4b` |
 
-- **Autenticación:** no hay en la Fase 1 ni en la 2. La API debe publicarse solo en 127.0.0.1.
+- **Autenticación:** no hay. La API debe publicarse solo en 127.0.0.1.
 - **CORS:** los orígenes de `Cors:AllowedOrigins` (por defecto `http://127.0.0.1:8080` y `http://localhost:8080`), con los métodos GET, POST, PUT y DELETE y la cabecera `Content-Type`.
 - **Formato:** JSON en camelCase. Los errores usan ProblemDetails (RFC 9457): `type`, `title`, `status`, `detail` y, en los errores de validación, `errors` por campo.
 - **Límites:** el cuerpo de cualquier petición es de 1 MB como máximo (413 si se supera).
-- **Configuración del asistente:** sección `Ai` de appsettings (`Provider` = `gemini`, `Model` = `gemini-3.5-flash-lite`, `BaseUrl`, `MaxTokens`, `TimeoutSeconds`). El proveedor es la API de Gemini en su nivel gratuito, con el SDK oficial `Google.GenAI`. La clave solo se lee de la variable de entorno `AI_API_KEY` (o de user-secrets `Ai:ApiKey` en desarrollo).
+- **Configuración del asistente (RFC-009):** la IA es local, con Ollama; no hace falta clave y ningún dato sale del equipo. Sección `Ai` de appsettings, que se puede sobrescribir con variables de entorno (`Ai__Provider`, `Ai__BaseUrl`, `Ai__Model`, etc.):
+
+  | Clave | Por defecto | Uso |
+  |---|---|---|
+  | `Ai:Provider` | `ollama` | Único proveedor soportado. Con otro valor el asistente responde 503 |
+  | `Ai:BaseUrl` | `http://localhost:11434` | URL de Ollama (`http://ollama:11434` dentro del Compose). Vacía o inválida: 503 |
+  | `Ai:Model` | `qwen3:4b` | Modelo de Ollama; debe estar descargado |
+  | `Ai:MaxTokens` | 4000 | Máximo de tokens de la respuesta (`num_predict`) |
+  | `Ai:TimeoutSeconds` | 300 | Tiempo máximo de espera de la respuesta (en CPU el modelo tarda) |
+
+  Desde la Fase 3 ya no se usan `AI_API_KEY` ni el SDK de Gemini.
+- **Consentimiento y cambio de proveedor:** el consentimiento se guarda por proveedor. Los consentimientos dados para `gemini` en la Fase 2 se conservan en la tabla `consents` pero ya no valen: con `ollama` el asistente responde 403 hasta que el usuario vuelva a dar su consentimiento (`GET /consent` muestra `provider: "gemini"` y `currentProvider: "ollama"`).
 
 ## Endpoints
 
@@ -49,9 +60,9 @@
 | 400 | Falta la pregunta, tiene menos de 3 caracteres o más de 1000 |
 | 403 | El proyecto no tiene consentimiento vigente para el proveedor configurado. No se llama a la IA |
 | 404 | El escaneo no existe |
-| 429 | El proveedor rechazó la consulta por límite de uso (cuota del nivel gratuito de Gemini). No hay reintentos automáticos: la web debe pedir al usuario que espere y vuelva a intentarlo |
-| 502 | Tras hasta 3 intentos ante errores 5xx (por ejemplo 503 por alta demanda), el proveedor sigue fallando; o no respondió dentro de `Ai:TimeoutSeconds`, respondió con error, bloqueó la consulta o la respuesta (filtros de seguridad) o la cortó (límite de tokens) |
-| 503 | No hay clave de IA (`AI_API_KEY`) o el proveedor configurado no está soportado |
+| 429 | Reservado: el proveedor rechazó la consulta por límite de uso. Ollama no tiene cuota, así que en la Fase 3 no se espera; el código se mantiene para no cambiar el contrato con la web |
+| 502 | La IA local no respondió: Ollama apagado o inalcanzable (conexión rechazada, falla en unos 5 s), el modelo no está descargado (Ollama responde 404), Ollama respondió con otro error, la respuesta quedó cortada (`done_reason: "length"`), llegó vacía o no se completó dentro de `Ai:TimeoutSeconds`. No hay reintentos automáticos |
+| 503 | El asistente no está configurado: `Ai:Provider` no es `ollama` o `Ai:BaseUrl` está vacía o no es una URL válida |
 
 ### Tipos
 
@@ -148,8 +159,8 @@ PUT /api/projects/0bfe1944-4b63-45a5-bed8-2986c49b72b2/consent
 {
   "projectId": "0bfe1944-4b63-45a5-bed8-2986c49b72b2",
   "granted": true,
-  "provider": "gemini",
-  "currentProvider": "gemini",
+  "provider": "ollama",
+  "currentProvider": "ollama",
   "grantedAt": "2026-12-02T19:30:00+00:00",
   "revokedAt": null
 }

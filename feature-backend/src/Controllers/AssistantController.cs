@@ -34,15 +34,15 @@ public class AssistantController(AssistantService assistant) : ControllerBase
             AssistantStatus.AiNotConfigured => Problem(
                 statusCode: StatusCodes.Status503ServiceUnavailable,
                 title: "Asistente no disponible",
-                detail: "El proveedor de IA no está configurado (falta la variable de entorno AI_API_KEY)."),
+                detail: "El proveedor de IA no está configurado (revisa Ai:Provider = ollama y Ai:BaseUrl)."),
             AssistantStatus.AiRateLimited => Problem(
                 statusCode: StatusCodes.Status429TooManyRequests,
                 title: "Límite de uso de la IA alcanzado",
-                detail: "El proveedor de IA rechazó la consulta porque se alcanzó el límite de uso del nivel gratuito. Espera un momento e inténtalo de nuevo."),
+                detail: "El proveedor de IA rechazó la consulta por límite de uso. Espera un momento e inténtalo de nuevo."),
             _ => Problem(
                 statusCode: StatusCodes.Status502BadGateway,
                 title: "Error del proveedor de IA",
-                detail: "El proveedor de IA no respondió o rechazó la consulta. Inténtalo de nuevo más tarde.")
+                detail: "La IA local (Ollama) no respondió: puede estar apagada, sin el modelo descargado o tardar demasiado. Inténtalo de nuevo más tarde.")
         };
     }
 }

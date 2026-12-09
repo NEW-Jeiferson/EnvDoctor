@@ -1,0 +1,17 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>RFC-009: registros de prueba Docker</title><style>body{font:17px system-ui;margin:36px auto;max-width:1120px;color:#172b3a;background:#f5f7f9}h1{font-size:29px;margin-bottom:8px}p{line-height:1.5}section{background:white;border:1px solid #ccd6dd;border-radius:10px;padding:16px 22px;margin:18px 0}h2{font-size:20px;margin:0 0 12px}pre{font:14px/1.6 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.note{font-size:14px;color:#455a69}code{font-family:Consolas,monospace}</style><body><h1>RFC-009 · Registros de integración con Docker</h1><p>Prueba ejecutada el <strong>2026-12-07 (UTC-4)</strong> · PR #23 · Ollama qwen3:4b</p><p class="note">Vista de los archivos originales, preparada el 2026-12-08. Esta captura muestra una transcripción de registros; no una terminal durante la ejecución. Los TXT y JSON se incluyen en esta misma carpeta.</p><section><h2>Flujo sin internet · docker-prueba.txt</h2><pre>Sin salida a internet: ENETUNREACH
+Web HTTP 200 en red aislada
+POST /api/scans =&gt; 201 (0.836s)
+GET /api/scans/2eaceea2-c0dd-4e77-960d-ed043a2d9e83 =&gt; 200 (0.184s)
+GET /api/projects =&gt; 200 (0.065s)
+POST /api/scans/2eaceea2-c0dd-4e77-960d-ed043a2d9e83/assistant =&gt; 403 (0.1s)
+PUT /api/projects/710e516c-53d8-4438-be9b-6de0ebba4428/consent =&gt; 200 (0.073s)
+POST /api/scans/2eaceea2-c0dd-4e77-960d-ed043a2d9e83/assistant =&gt; 200 (53.165s)
+DELETE /api/projects/710e516c-53d8-4438-be9b-6de0ebba4428/consent =&gt; 200 (0.048s)
+POST /api/scans/2eaceea2-c0dd-4e77-960d-ed043a2d9e83/assistant =&gt; 403 (0.018s)
+PASS: 3 citas validas; descartadas=0
+</pre></section><section><h2>Ollama detenido · docker-prueba-error.txt</h2><pre>PUT /api/projects/710e516c-53d8-4438-be9b-6de0ebba4428/consent =&gt; 200 (0.109s)
+POST /api/scans/2eaceea2-c0dd-4e77-960d-ed043a2d9e83/assistant =&gt; 502 (0.061s)
+DELETE /api/projects/710e516c-53d8-4438-be9b-6de0ebba4428/consent =&gt; 200 (0.01s)
+</pre></section><section><h2>Red interna · docker-red-aislada.txt</h2><pre>true envdoctor-web-1 envdoctor-api-1 envdoctor-db-1 envdoctor-ollama-1 
+172.23.0.0/16 dev eth1 scope link  src 172.23.0.5 
+</pre></section><p class="note">Se verificó la integración HTTP con el entorno ya preparado. No se verificó el arranque completo sin internet ni la interacción visual del navegador.</p></body></html>

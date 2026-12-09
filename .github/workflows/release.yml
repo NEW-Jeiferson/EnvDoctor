@@ -33,3 +33,34 @@ jobs:
             docker build -t "$image" "$dir"
             docker push "$image"
           done
+
+  cli:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - name: Empaquetar el CLI (Windows y Linux, sin necesidad de instalar .NET)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          for rid in win-x64 linux-x64; do
+            dotnet publish feature-infraestructura/src/EnvDoctor.Cli -c Release -r "$rid" \
+              --self-contained -p:PublishSingleFile=true -p:DebugType=none -o "out/$rid"
+            (cd "out/$rid" && zip -r "../../dist/envdoctor-$GITHUB_REF_NAME-$rid.zip" .)
+          done
+          ls -l dist
+      - name: Adjuntar los binarios al Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes "Versión $GITHUB_REF_NAME. Los binarios del CLI están adjuntos."
+          fi
+          gh release upload "$GITHUB_REF_NAME" dist/*.zip --clobber

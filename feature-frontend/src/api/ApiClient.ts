@@ -129,17 +129,20 @@ export function describeError(error: unknown, baseUrl: string): string {
         case 400:
             return validationMessage(error.problem) ?? "La API rechazó la petición por datos no válidos.";
         case 403:
-            return "Este proyecto no tiene consentimiento vigente para enviar datos al asistente de IA. Revisa y acepta el consentimiento para continuar.";
+            return "Este proyecto no tiene consentimiento vigente para usar el asistente de IA local. Revisa y acepta el consentimiento para continuar.";
         case 404:
             return "No se encontró lo que buscabas. Puede que el informe o el proyecto ya no exista; actualiza el historial.";
         case 413:
             return "La petición es demasiado grande para la API (máximo 1 MB).";
         case 429:
-            return "Se alcanzó el límite de uso del proveedor de IA (nivel gratuito de Gemini). Espera un momento y vuelve a intentarlo.";
+            // Código reservado por la API (RFC-009): Ollama no tiene cuota de uso.
+            return "La IA local rechazó la consulta. Inténtalo de nuevo.";
         case 502:
-            return "El proveedor de IA falló o no respondió a tiempo. Inténtalo de nuevo en unos minutos.";
+            // RFC-009: Ollama apagado o inalcanzable, modelo sin descargar, respuesta cortada o tiempo agotado.
+            return "La IA local no respondió. Puede que Ollama esté apagado, que el modelo aún no esté descargado o que tardara demasiado. Inténtalo de nuevo.";
         case 503:
-            return "El asistente no está disponible: la API no tiene configurada la clave de IA (AI_API_KEY) o el proveedor no está soportado. Pide a quien administra la API que la configure.";
+            // RFC-009: el proveedor configurado no es ollama o falta la dirección de Ollama.
+            return "La IA local no está disponible: la API no tiene configurado el asistente (proveedor o dirección de Ollama). Revisa el Docker Compose.";
         default:
             if (error.status >= 500) {
                 return `La API tuvo un error interno (${error.status}). Inténtalo de nuevo más tarde.`;

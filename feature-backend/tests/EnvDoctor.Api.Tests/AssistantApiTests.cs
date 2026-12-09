@@ -55,7 +55,7 @@ public class AssistantApiTests : IDisposable
         var granted = await (await _client.PutAsync($"/api/projects/{projectId}/consent", null))
             .Content.ReadFromJsonAsync<JsonObject>();
         Assert.True(granted!["granted"]!.GetValue<bool>());
-        Assert.Equal("gemini", granted["provider"]!.GetValue<string>());
+        Assert.Equal("ollama", granted["provider"]!.GetValue<string>());
 
         var revoked = await (await _client.DeleteAsync($"/api/projects/{projectId}/consent"))
             .Content.ReadFromJsonAsync<JsonObject>();
@@ -96,7 +96,25 @@ public class AssistantApiTests : IDisposable
     }
 
     [Fact]
-    public async Task Sin_clave_de_IA_devuelve_503()
+    public async Task Consentimiento_dado_para_gemini_no_vale_con_ollama()
+    {
+        // RFC-009: los consentimientos de la Fase 2 (gemini) se conservan en la tabla pero dejan de valer.
+        var (scanId, projectId) = await CreateScanAsync();
+        _factory.Ai.Provider = "gemini";
+        await _client.PutAsync($"/api/projects/{projectId}/consent", null);
+        _factory.Ai.Provider = "ollama";
+
+        var response = await _client.PostAsJsonAsync($"/api/scans/{scanId}/assistant", Question());
+        var consent = await _client.GetFromJsonAsync<JsonObject>($"/api/projects/{projectId}/consent");
+
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+        Assert.Empty(_factory.Ai.Requests);
+        Assert.Equal("gemini", consent!["provider"]!.GetValue<string>());
+        Assert.Equal("ollama", consent["currentProvider"]!.GetValue<string>());
+    }
+
+    [Fact]
+    public async Task Ia_sin_configurar_devuelve_503()
     {
         var (scanId, projectId) = await CreateScanAsync();
         await _client.PutAsync($"/api/projects/{projectId}/consent", null);
@@ -211,16 +229,27 @@ public class AssistantApiTests : IDisposable
     [Fact]
     public void Interpreta_la_respuesta_json_del_modelo()
     {
-        var completion = AiClient.Parse("""{"answer":"Hola","citations":[{"findingId":"A1","file":""},{"findingId":"B2","file":"x.json"},{"sin":"id"}]}""");
+        var completion = AiAnswer.Parse("""{"answer":"Hola","citations":[{"findingId":"A1","file":""},{"findingId":"B2","file":"x.json"},{"sin":"id"}]}""");
 
         Assert.Equal("Hola", completion.Answer);
         Assert.Equal([new AiCitation("A1", null), new AiCitation("B2", "x.json")], completion.Citations);
     }
 
+    [Theory]
+    [InlineData("[1,2,3]")]
+    [InlineData("\"solo un texto\"")]
+    public void Json_que_no_es_objeto_se_devuelve_sin_citas(string text)
+    {
+        var completion = AiAnswer.Parse(text);
+
+        Assert.Equal(text, completion.Answer);
+        Assert.Empty(completion.Citations);
+    }
+
     [Fact]
     public void Texto_no_json_se_devuelve_sin_citas()
     {
-        var completion = AiClient.Parse("respuesta libre");
+        var completion = AiAnswer.Parse("respuesta libre");
 
         Assert.Equal("respuesta libre", completion.Answer);
         Assert.Empty(completion.Citations);

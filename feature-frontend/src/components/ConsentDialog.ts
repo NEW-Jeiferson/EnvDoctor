@@ -20,6 +20,7 @@ export class ConsentDialog {
     private projectId: string | null = null;
     private consent: Consent | null = null;
     private loadRequest = 0;
+    private returnFocus: HTMLElement | null = null;
 
     constructor(
         private readonly api: ApiClient,
@@ -33,6 +34,11 @@ export class ConsentDialog {
         });
         els.acceptButton.addEventListener("click", () => void this.accept());
         els.cancelButton.addEventListener("click", () => els.dialog.close());
+        // Esc cierra el diálogo de forma nativa (evento cancel) y también pasa por aquí.
+        els.dialog.addEventListener("close", () => {
+            this.restoreFocus(this.returnFocus);
+            this.returnFocus = null;
+        });
         this.render();
     }
 
@@ -76,9 +82,11 @@ export class ConsentDialog {
         if (!this.projectId) {
             return;
         }
+        this.returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
         this.els.checkbox.checked = false;
         this.els.acceptButton.disabled = true;
         this.els.dialog.showModal();
+        this.els.checkbox.focus();
     }
 
     private async accept(): Promise<void> {
@@ -89,12 +97,12 @@ export class ConsentDialog {
         try {
             this.consent = await this.api.grantConsent(this.projectId);
             this.setError(null);
-            this.els.dialog.close();
         } catch (error) {
-            this.els.dialog.close();
             this.setError(describeError(error, this.api.baseUrl));
         }
+        // Primero se actualizan los botones y luego se cierra, para devolver el foco a uno visible.
         this.render();
+        this.els.dialog.close();
         this.onChange(this.consent);
     }
 
@@ -110,7 +118,19 @@ export class ConsentDialog {
             this.setError(describeError(error, this.api.baseUrl));
         }
         this.render();
+        this.restoreFocus(this.els.openButton);
         this.onChange(this.consent);
+    }
+
+    // Al cerrar el diálogo (Aceptar, Cancelar o Esc) el foco vuelve al botón que lo abrió,
+    // o al primer botón visible si ese desapareció.
+    private restoreFocus(preferred: HTMLElement | null): void {
+        const candidates = [preferred, this.els.openButton, this.els.revokeButton];
+        const target = candidates.find(
+            (node): node is HTMLElement =>
+                node !== null && node.isConnected && !node.hidden && !(node instanceof HTMLButtonElement && node.disabled),
+        );
+        target?.focus();
     }
 
     private render(): void {
@@ -132,13 +152,14 @@ export class ConsentDialog {
 
         if (this.consent.granted) {
             status.classList.add("consent-on");
-            status.textContent = `Consentimiento vigente para ${this.consent.provider ?? this.consent.currentProvider} desde el ${formatDate(this.consent.grantedAt)}.`;
+            status.textContent = `Consentimiento vigente para ${providerLabel(this.consent.provider ?? this.consent.currentProvider)} desde el ${formatDate(this.consent.grantedAt)}.`;
         } else {
             status.classList.add("consent-off");
+            // Los consentimientos de la Fase 2 eran para gemini y no valen para ollama (RFC-009).
             const previous = this.consent.provider && this.consent.provider !== this.consent.currentProvider
-                ? ` El consentimiento anterior era para ${this.consent.provider}; el proveedor cambió y hay que volver a aceptarlo.`
+                ? ` El consentimiento anterior era para ${providerLabel(this.consent.provider)}; ahora el asistente usa ${providerLabel(this.consent.currentProvider)} y hay que volver a aceptarlo.`
                 : "";
-            status.textContent = `Sin consentimiento: no se enviará nada al proveedor de IA (${this.consent.currentProvider}).${previous}`;
+            status.textContent = `Sin consentimiento: el asistente (${providerLabel(this.consent.currentProvider)}) no recibirá datos de este proyecto.${previous}`;
         }
         openButton.hidden = this.consent.granted;
         openButton.disabled = false;
@@ -149,5 +170,16 @@ export class ConsentDialog {
     private setError(message: string | null): void {
         this.els.error.textContent = message ?? "";
         this.els.error.hidden = message === null;
+    }
+}
+
+function providerLabel(provider: string): string {
+    switch (provider) {
+        case "ollama":
+            return "la IA local (Ollama)";
+        case "gemini":
+            return "Gemini";
+        default:
+            return provider;
     }
 }

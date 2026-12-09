@@ -5,7 +5,7 @@ namespace EnvDoctor.Api.Tests.Support;
 /// <summary>Cliente de IA falso: no sale a la red, guarda lo que se le envió y responde lo indicado.</summary>
 public sealed class FakeAiClient : IAiClient
 {
-    public string Provider { get; set; } = "gemini";
+    public string Provider { get; set; } = "ollama";
 
     public bool IsConfigured { get; set; } = true;
 
