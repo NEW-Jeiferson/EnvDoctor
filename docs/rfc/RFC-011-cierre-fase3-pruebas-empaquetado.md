@@ -9,9 +9,9 @@
 | Fecha | 2026-12-09 |
 | Tipo | Normal |
 | Prioridad | Alta |
-| Estado | En revisión |
+| Estado | Implementado |
 | Fase | 3 |
-| Rama y pull request | feature/infraestructura hacia develop |
+| Rama y pull request | feature/infraestructura hacia develop, [pull request #29](https://github.com/NEW-Jeiferson/EnvDoctor/pull/29) |
 
 ## 2. Descripción del cambio
 
@@ -91,12 +91,12 @@ Revertir el pull request con un nuevo pull request (`git revert`). El Compose an
 |---|---|---|---|---|
 | NEW-Jeiferson | A | Solicitante | 2026-12-09 | |
 | | B | | | |
-| | C | | | |
+| RonaldReyes27 | C | Aprobado | 2026-12-09 | Revisión «Aprobado» del PR #29 sobre el commit 22822bb |
 
 ## 11. Cierre
 
 | Campo | Valor |
 |---|---|
-| Fecha de implementación | |
-| Resultado | |
+| Fecha de implementación | 2026-12-09 |
+| Resultado | Unido a develop con el pull request #29 (commit f529442). Los 6 checks del PR pasaron. Probado en el equipo de A: 137 pruebas correctas y 0 fallidas (A-01); con el wifi apagado, `ollama-pull` terminó con código 0 sin descargar y la API inició (A-09); informe, consentimiento y pregunta al asistente de punta a punta sin internet (A-11); CLI contra proyectos rotos, archivo sensible y carpeta inexistente (A-02 a A-08). No se probó la descarga del modelo desde un volumen vacío con el script nuevo (A-10). El trabajo `cli` de `release.yml` se verifica al crear la etiqueta v1.0.0 (A-12) |
 | Versión o etiqueta | v1.0.0 (BL-3) |
