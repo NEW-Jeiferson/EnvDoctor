@@ -95,9 +95,10 @@ function renderFiles(scan: ScanDetail): HTMLElement {
     if (scan.files.length === 0) {
         return h("p", { className: "empty", text: "No se detectaron archivos de configuración compatibles." });
     }
+    // tabindex permite desplazar la tabla con el teclado cuando no cabe en pantallas angostas.
     return h(
         "div",
-        { className: "table-wrap" },
+        { className: "table-wrap", attrs: { tabindex: "0", role: "region", "aria-label": "Archivos detectados" } },
         h(
             "table",
             { className: "files" },

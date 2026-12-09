@@ -60,7 +60,23 @@ export class ChatPanel {
 
         this.pending = true;
         this.els.messages.append(h("li", { className: "msg msg-user", text: question }));
-        const waiting = h("li", { className: "msg msg-ai msg-pending", text: "El asistente está pensando…" });
+
+        // El modelo local corre en CPU y puede tardar más de un minuto: se muestra el tiempo
+        // transcurrido. El contador está oculto para lectores de pantalla para no anunciarlo cada segundo.
+        const elapsed = h("span", { className: "elapsed", text: "0 s", attrs: { "aria-hidden": "true" } });
+        const waiting = h(
+            "li",
+            { className: "msg msg-ai msg-pending" },
+            h("span", { className: "spinner", attrs: { "aria-hidden": "true" } }),
+            h("span", { text: "El modelo local está pensando, puede tardar… " }),
+            elapsed,
+        );
+        const startedAt = Date.now();
+        const timer = window.setInterval(() => {
+            elapsed.textContent = `${Math.round((Date.now() - startedAt) / 1000)} s`;
+        }, 1000);
+
+        this.els.messages.setAttribute("aria-busy", "true");
         this.els.messages.append(waiting);
         waiting.scrollIntoView({ block: "nearest" });
         this.els.question.value = "";
@@ -77,8 +93,11 @@ export class ChatPanel {
                 this.onConsentMissing();
             }
         } finally {
+            window.clearInterval(timer);
+            this.els.messages.removeAttribute("aria-busy");
             this.pending = false;
             this.updateControls();
+            this.els.messages.lastElementChild?.scrollIntoView({ block: "nearest" });
         }
     }
 
@@ -124,10 +143,13 @@ export class ChatPanel {
 
         this.els.question.disabled = !enabled;
         this.els.send.disabled = !enabled || !this.isValid(this.els.question.value.trim());
+        this.els.send.textContent = this.pending ? "Esperando…" : "Enviar";
         this.els.counter.textContent = `${length} / ${QUESTION_MAX_LENGTH}`;
         this.els.counter.classList.toggle("over", length > 0 && length < QUESTION_MIN_LENGTH);
 
-        if (!this.scan) {
+        if (this.pending) {
+            this.els.notice.textContent = "Esperando la respuesta del modelo local. En un equipo sin tarjeta gráfica puede tardar más de un minuto.";
+        } else if (!this.scan) {
             this.els.notice.textContent = "Abre un informe para preguntar al asistente.";
         } else if (!this.consentGranted) {
             this.els.notice.textContent = "Para usar el asistente, primero acepta el consentimiento de este proyecto.";
