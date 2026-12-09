@@ -1,8 +1,8 @@
 # Entorno de desarrollo
 
 **Responsable:** A  
-**Versión:** 0.1  
-**Fecha:** 2026-11-27
+**Versión:** 1.0  
+**Fecha:** 2026-12-09
 
 ## Requisitos
 
@@ -10,7 +10,7 @@
 |---|---|---|
 | .NET SDK | 10 | CLI y API |
 | Node.js | 26 | TypeScript |
-| Docker con Compose | reciente | Web y base de datos |
+| Docker con Compose | reciente | Web, API, base de datos e IA local (Ollama) |
 | Git | reciente | Control de versiones |
 
 ## Instalación
@@ -24,7 +24,10 @@
 | Nombre | Descripción |
 |---|---|
 | POSTGRES_PASSWORD | Contraseña local de la base de datos. No se sube al repositorio |
-| AI_API_KEY | Clave del proveedor de IA (opcional; la usa el asistente). No se sube al repositorio |
+| OLLAMA_MODEL | Opcional. Modelo de IA local (por defecto `qwen3:4b`) |
+| OLLAMA_IMAGE | Opcional. Imagen de Ollama (por defecto `ollama/ollama:latest`) |
+
+Ya no existe `AI_API_KEY`: la IA es local y no usa clave.
 
 ## Ejecución local
 
@@ -36,10 +39,12 @@ Pruebas:
 
     dotnet test feature-infraestructura/tests/EnvDoctor.Cli.Tests
 
-Web (puerto 8080), API (puerto 5080) y base de datos, en PowerShell:
+Web (puerto 8080), API (puerto 5080), base de datos e IA local, en PowerShell:
 
     $env:POSTGRES_PASSWORD = "elige-una"
     docker compose -f feature-infraestructura/docker/docker-compose.yml up --build
+
+La primera vez se descarga el modelo (unos 2,5 GB, requiere internet). Después arranca sin internet: `ollama-pull` no descarga nada si el modelo ya está en el volumen `ollama-data`. Sin internet usa `up -d` (sin `--build`) para no reconstruir las imágenes.
 
 Para enviar un informe a la API, en PowerShell:
 

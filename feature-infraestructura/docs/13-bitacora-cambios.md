@@ -1,8 +1,8 @@
 # Bitácora de cambios
 
 **Responsable:** A  
-**Versión:** 0.1  
-**Fecha:** 2026-12-03
+**Versión:** 1.0  
+**Fecha:** 2026-12-09
 
 ## [Sin publicar]
 
@@ -41,3 +41,20 @@
 ## [v1.0.0]
 
 <!-- Fase 3 -->
+
+### Agregado
+
+- 2026-12-07: servicios `ollama` y `ollama-pull` en el Compose y guía de la Fase 3 (RFC-008).
+- 2026-12-08: asistente con IA local (Ollama, `qwen3:4b`) en la API, con pruebas y evidencias (RFC-009).
+- 2026-12-09: interfaz final con aviso de IA local, estado de espera, diseño adaptable, accesibilidad básica y guion de la demostración (RFC-010).
+- 2026-12-09: casos de prueba del CLI con proyectos rotos, revisión de seguridad, informe final de gestión de la configuración, README final y binarios del CLI en el Release (RFC-011).
+
+### Cambiado
+
+- 2026-12-08: la IA pasa de Gemini (nube, con clave) a Ollama (local, sin clave); se elimina `Google.GenAI` y `AI_API_KEY` (RFC-009).
+- 2026-12-09: `ollama-pull` descarga el modelo solo si falta, de modo que el Compose arranca sin internet después de la primera vez (RFC-011).
+- 2026-12-09: los documentos 05 y 06 y el README ya no mencionan `AI_API_KEY` (RFC-011).
+
+### Eliminado
+
+- 2026-12-08: cliente de Gemini, su paquete y las claves de IA (RFC-009).

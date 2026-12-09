@@ -1,12 +1,12 @@
 # Guía de despliegue
 
 **Responsable:** A  
-**Versión:** 0.2  
-**Fecha:** 2026-12-03
+**Versión:** 1.0  
+**Fecha:** 2026-12-09
 
 ## Entornos
 
-Local con Docker Compose. El entorno publicado se define en la Fase 3.
+Todo funciona en local con Docker Compose, sin servicios en la nube. El entorno publicado es el propio equipo: la versión final es la etiqueta `v1.0.0`.
 
 ## Imágenes Docker
 
@@ -15,10 +15,18 @@ Local con Docker Compose. El entorno publicado se define en la Fase 3.
 | db | postgres:18-alpine | No se publica | Volumen `db-data` |
 | api | feature-backend/Dockerfile | 127.0.0.1:5080 | Aplica las migraciones al arrancar |
 | web | feature-frontend/Dockerfile | 127.0.0.1:8080 | Ninguno |
+| ollama | ollama/ollama (`OLLAMA_IMAGE`) | No se publica | Volumen `ollama-data` (el modelo) |
+| ollama-pull | ollama/ollama | Ninguno | Descarga el modelo solo si falta y termina |
 
     $env:POSTGRES_PASSWORD = "elige-una"
-    $env:AI_API_KEY = "tu-clave"   # opcional
     docker compose -f feature-infraestructura/docker/docker-compose.yml up --build
+
+### Sin internet
+
+1. La primera vez, con internet: levantar el Compose y esperar a que `ollama-pull` termine. El modelo queda en el volumen `ollama-data`.
+2. Después, sin internet: `docker compose -f feature-infraestructura/docker/docker-compose.yml up -d` (sin `--build`). `ollama-pull` detecta el modelo y no sale a la red.
+3. No usar `down -v`: borra el volumen y el modelo.
+4. Si el modelo no está descargado y no hay internet, `ollama-pull` falla y la API no inicia (es lo esperado: no hay IA sin modelo).
 
 ## Pipeline CI/CD
 
@@ -26,11 +34,11 @@ Local con Docker Compose. El entorno publicado se define en la Fase 3.
 |---|---|---|
 | ci.yml | Push y pull request | Compila y prueba .NET y revisa TypeScript |
 | validar-rfc.yml | Pull request | Exige el RFC en el título y en docs/rfc |
-| release.yml | Etiqueta vX.Y.Z | Construye y publica las imágenes |
+| release.yml | Etiqueta vX.Y.Z | Construye y publica las imágenes y adjunta al Release el CLI para Windows y Linux |
 
 ## Secretos
 
-`POSTGRES_PASSWORD` y `AI_API_KEY` se definen como variables de entorno del equipo. Nunca se escriben en el repositorio.
+`POSTGRES_PASSWORD` se define como variable de entorno del equipo. Nunca se escribe en el repositorio. La IA local no usa ninguna clave.
 
 ## Reversión
 
