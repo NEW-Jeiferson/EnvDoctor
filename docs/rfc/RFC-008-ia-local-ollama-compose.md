@@ -9,9 +9,9 @@
 | Fecha | 2026-12-06 |
 | Tipo | Normal |
 | Prioridad | Alta |
-| Estado | En revisión |
+| Estado | Implementado |
 | Fase | 3 |
-| Rama y pull request | feature/infraestructura hacia develop (pull request por abrir) |
+| Rama y pull request | feature/infraestructura hacia develop, [pull request #22](https://github.com/NEW-Jeiferson/EnvDoctor/pull/22) |
 
 ## 2. Descripción del cambio
 
@@ -78,14 +78,14 @@ Volver al tag `v0.2.0` (`git switch --detach v0.2.0`) y levantar el Compose ante
 
 | Integrante | Rol | Decisión | Fecha | Comentarios |
 |---|---|---|---|---|
-| NEW-Jeiferson | A | Pendiente | | |
-| | B | Pendiente | | |
-| | C | Pendiente | | |
+| NEW-Jeiferson | A | Solicitante | 2026-12-06 | |
+| | B | | | |
+| RonaldReyes27 | C | Aprobado | 2026-12-07 | Revisión «Aprobado» del PR #22 sobre el commit 90230c5 |
 
 ## 11. Cierre
 
 | Campo | Valor |
 |---|---|
-| Fecha de implementación | |
-| Resultado | |
+| Fecha de implementación | 2026-12-07 |
+| Resultado | Unido a develop con el pull request #22 (commit 1a29809). Los 6 checks del PR pasaron. Con el Compose levantado, `ollama-pull` descargó `qwen3:4b` (2,5 GB) y `ollama run` respondió. B comprobó después la integración completa (RFC-009). Quedó pendiente que `ollama-pull` no necesite internet cuando el modelo ya existe; se corrige en el RFC-011 |
 | Versión o etiqueta | Incluido en BL-3 (v1.0.0) |
