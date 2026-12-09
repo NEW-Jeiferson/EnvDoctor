@@ -9,7 +9,7 @@
 | Fecha | 2026-12-07 |
 | Tipo | Normal |
 | Prioridad | Alta |
-| Estado | En revisión |
+| Estado | Implementado |
 | Fase | 3 |
 | Rama y pull request | feature/backend hacia develop — [PR #23](https://github.com/NEW-Jeiferson/EnvDoctor/pull/23) |
 
@@ -130,18 +130,18 @@ Revertir el pull request con un nuevo pull request (git revert) o volver a la et
 
 ## 10. Aprobaciones
 
-PR #23 abierto y pendiente de revisión. Las decisiones y el cierre se completarán con la aprobación e integración; no se registran aprobaciones anticipadas.
+Jeiferson aceptó el cambio mediante la revisión «Aprobado» del PR #23 el 2026-12-08. El PR se integró a develop ese mismo día; este cierre registra esa aprobación y la implementación, siguiendo el formato del RFC-006.
 
 | Integrante | Rol | Decisión | Fecha | Comentarios |
 |---|---|---|---|---|
-| | A | | | |
-| | B | | | |
+| Jeiferson (NEW-Jeiferson) | A | Aprobado | 2026-12-08 | Revisión «Aprobado» del [PR #23](https://github.com/NEW-Jeiferson/EnvDoctor/pull/23#pullrequestreview-6244061452) sobre el commit 59c4e12 |
+| Luis Alejandro Bravo Bello | B | Solicitante | 2026-12-07 | Implementación y evidencias del RFC-009 |
 | | C | | | |
 
 ## 11. Cierre
 
 | Campo | Valor |
 |---|---|
-| Fecha de implementación | |
-| Resultado | |
-| Versión o etiqueta | v1.0.0 (BL-3) |
+| Fecha de implementación | 2026-12-08 |
+| Resultado | Aceptado por Jeiferson e integrado a develop mediante el [PR #23](https://github.com/NEW-Jeiferson/EnvDoctor/pull/23), commit de integración 99a7b2c. CI build-dotnet, build-frontend, validar-rfc y GitGuardian en verde. 137 pruebas correctas (108 API y 29 CLI). Integración con el Compose del RFC-008: informe 201; asistente 403 sin consentimiento, 200 en 53,165 s con 3 citas válidas y 0 descartadas en una red Docker sin salida a internet, 403 al revocar y 502 en 0,061 s con Ollama detenido. Evidencias en docs/09-plan-pruebas.md y docs/evidencias/rfc009/. |
+| Versión o etiqueta | Previsto para v1.0.0 (BL-3); publicación y cierre de la fase pendientes de A |
