@@ -54,7 +54,85 @@ Sin .NET instalado, descarga el CLI ya compilado (`envdoctor-v1.0.0-win-x64.zip`
 
 Para detener todo sin perder el modelo: `docker compose -f feature-infraestructura/docker/docker-compose.yml down` (no uses `-v`). Sin internet, vuelve a levantarlo con `up -d`. Más detalle en [la guía de despliegue](feature-infraestructura/docs/06-despliegue.md) y en el [manual de usuario](feature-frontend/docs/10-manual-usuario.md).
 
-Pruebas automáticas: `dotnet test EnvDoctor.sln` y `npx -p typescript@5 tsc --noEmit -p feature-frontend/tsconfig.json`.
+## Cómo probar todo
+
+Sigue estos pasos en orden. Cada uno dice qué debes ver si todo está bien. Los resultados guardados están en el [plan de pruebas](docs/09-plan-pruebas.md).
+
+### 1. Pruebas automáticas
+
+```powershell
+dotnet test EnvDoctor.sln
+npx -p typescript@5 tsc --noEmit -p feature-frontend/tsconfig.json
+```
+
+Deben pasar todas las pruebas (137 en `v1.0.0`) y `tsc` no debe imprimir errores.
+
+### 2. Levantar los servicios
+
+```powershell
+$env:POSTGRES_PASSWORD = "elige-una"
+docker compose -f feature-infraestructura/docker/docker-compose.yml up --build -d
+docker compose -f feature-infraestructura/docker/docker-compose.yml ps
+```
+
+Deben quedar en marcha `db`, `api`, `web` y `ollama`. `ollama-pull` termina solo (estado `Exited (0)`). Comprueba que <http://127.0.0.1:5080/health> responde y que <http://127.0.0.1:8080> abre la web.
+
+### 3. Probar el CLI
+
+Elige la opción que funcione en tu equipo. Todas imprimen un informe JSON con `schemaVersion`, `projectName`, `files` y `findings`.
+
+**a) Desde el código** (necesita .NET SDK 10):
+
+```powershell
+dotnet run --project feature-infraestructura/src/EnvDoctor.Cli -- RUTA_DEL_PROYECTO
+```
+
+**b) Binario de Windows del Release:** descarga `envdoctor-v1.0.0-win-x64.zip` desde el Release `v1.0.0`, descomprímelo y ejecuta:
+
+```powershell
+.\envdoctor.exe RUTA_DEL_PROYECTO
+```
+
+**c) Si Windows bloquea el ejecutable.** El `.exe` no está firmado digitalmente, y si tu equipo tiene activo el Control de aplicaciones (Smart App Control) dirá "Una directiva de Control de aplicaciones bloqueó este archivo". No es un fallo del programa y no hace falta desactivar esa protección. Usa el binario de Linux dentro de Docker, que no está sujeto a esa política:
+
+```powershell
+cd $env:USERPROFILE\Downloads
+Expand-Archive envdoctor-v1.0.0-linux-x64.zip -DestinationPath envdoctor-linux -Force
+docker run --rm --entrypoint sh `
+  -v "$env:USERPROFILE\Downloads\envdoctor-linux:/cli" `
+  -v "RUTA_DEL_PROYECTO:/proj:ro" `
+  mcr.microsoft.com/dotnet/aspnet:10.0 `
+  -c "cp /cli/envdoctor /tmp/envdoctor && chmod +x /tmp/envdoctor && /tmp/envdoctor /proj"
+```
+
+La carpeta se monta en solo lectura, así que el proyecto analizado no se modifica. Dentro de Docker, `projectName` aparece como `proj`.
+
+### 4. Ver el informe en la web y usar el asistente
+
+1. Envía el informe a la API con el comando de la sección *Instalación y ejecución* (`Invoke-RestMethod ... /api/scans`).
+2. Abre <http://127.0.0.1:8080>: el análisis aparece en el historial y puedes abrir su informe.
+3. Acepta el consentimiento del proveedor local (Ollama) y haz una pregunta en el chat. Sin tarjeta gráfica puede tardar de 15 segundos a 2 minutos.
+
+### 5. Probar sin internet
+
+Con los servicios ya levantados una vez (el modelo queda guardado en el volumen `ollama-data`):
+
+```powershell
+docker compose -f feature-infraestructura/docker/docker-compose.yml down
+# apaga el wifi o desconecta el cable
+docker compose -f feature-infraestructura/docker/docker-compose.yml up -d
+```
+
+No uses `--build` ni `down -v` sin internet. `ollama-pull` debe imprimir que el modelo ya está descargado, y el informe y el asistente deben funcionar igual.
+
+### Problemas frecuentes
+
+| Síntoma | Causa y solución |
+|---|---|
+| `failed to connect to the docker API` | Docker Desktop no está abierto. Ábrelo y espera a que el motor esté en marcha. |
+| Control de aplicaciones bloquea `envdoctor.exe` o un `.dll` | Política de Windows contra binarios sin firma. Usa la opción 3c. |
+| `up -d` sin internet intenta descargar el modelo | El volumen `ollama-data` se borró (`down -v`). Vuelve a levantar con internet una vez. |
+| El asistente responde "no disponible" | Comprueba que `ollama` esté en marcha y saludable con `docker compose ... ps`. |
 
 ## Estructura
 
